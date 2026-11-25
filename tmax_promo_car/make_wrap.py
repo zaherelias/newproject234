@@ -189,9 +189,53 @@ put(drop, np.zeros(3), 0.75)
 put(ga, gcol)
 put(sub_text("ENERGY DRINK", 24, (1250, 420), SLOPE), np.array([238, 240, 246.]), 0.95)
 
-# small gold badge on the hood
-ha, hcol = gold_text("TMAX", 38, (575, 395), -0.12, track=2)
-put(ha, hcol)
+# --- 6. front: artistic nose logo -------------------------------------------
+# honeycomb breaking up from the headlight toward the logo
+L, d = blank()
+r_ = 11
+for row in range(10):
+    for col in range(16):
+        cx = 560 + col * r_ * math.sqrt(3) + (row % 2) * r_ * math.sqrt(3) / 2
+        cy = 462 + row * r_ * 1.5
+        if rng.random() < smooth(585, 760, cx) * 0.95:
+            d.polygon(hexagon(cx, cy, r_ - 1.6), fill=255)
+apply(arr(L, 0.5), BLUE, 0.95)
+
+# dot-wave ribbon flowing across the nose, under the logo
+L, d = blank()
+for k in range(5):
+    for i in range(80):
+        x = 360 + i * 4.6
+        y = 538 + k * 5 - 12 * math.sin((x - 360) / 70 + k * 0.4) - (x - 360) * 0.03
+        r = 0.9 + 0.5 * smooth(360, 700, x)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=255)
+apply(arr(L, 0.3), BLUE_LT, 0.9)
+
+# gold swoosh just under the hood shut-line, tapering at both ends
+pts = [(370, 462), (420, 430), (480, 410), (560, 400), (680, 397), (800, 397), (900, 400), (948, 404)]
+SS = 4   # supersample for a smooth tapered stroke
+big = Image.new("L", (W * SS, H * SS), 0)
+bd = ImageDraw.Draw(big)
+dense = []
+for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+    for j in range(12):
+        u = j / 12
+        dense.append((x1 + (x2 - x1) * u, y1 + (y2 - y1) * u + 8))
+dense.append((pts[-1][0], pts[-1][1] + 8))
+for x, y in dense:
+    t = (x - 370) / (948 - 370)
+    w = 0.6 + 2.2 * math.sin(math.pi * t)
+    bd.ellipse([(x - w) * SS, (y - w) * SS, (x + w) * SS, (y + w) * SS], fill=255)
+L = big.resize((W, H), Image.LANCZOS)
+swoosh = arr(L, 0.8)
+put(swoosh, GOLD_A * 0.85 + GOLD_B * 0.15, 0.95)
+
+# blue halo + gold TMAX across the nose, under the AION badge
+fa, fcol = gold_text("TMAX", 74, (392, 468), 0.02, track=3)
+halo = arr(Image.fromarray((fa * 255).astype(np.uint8)), 7)
+put(halo, BLUE_LT, 0.55)
+put(np.roll(arr(Image.fromarray((fa * 255).astype(np.uint8)), 3), (3, 3), axis=(0, 1)), np.zeros(3), 0.7)
+put(fa, fcol)
 
 car = Image.fromarray(np.dstack([np.clip(out, 0, 255), alpha]).astype(np.uint8), "RGBA")
 car.save(f"{OUT}/tmax_wrap.png")
