@@ -260,7 +260,6 @@ can_img = can_img.rotate(-7, resample=Image.BICUBIC, expand=True)
 sh = Image.new("L", (W, H), 0)
 sd = ImageDraw.Draw(sh)
 sd.ellipse([300, 690, 1700, 815], fill=200)
-sd.ellipse([40, 745, 330, 795], fill=170)
 sh = sh.filter(ImageFilter.GaussianBlur(28)).point(lambda v: int(v * 0.85))
 canvas = Image.composite(Image.new("RGBA", (W, H), (0, 0, 0, 255)), canvas, sh)
 
@@ -280,8 +279,6 @@ def reflect(img_rgba, line_y0, line_x0, slope, opacity, offset=(0, 0)):
 
 
 CAN_POS = (45, 225)
-canvas.alpha_composite(reflect(can_img, 790, 0, 0, 0.3, CAN_POS))
-canvas.alpha_composite(can_img, CAN_POS)
 canvas.alpha_composite(reflect(car, 792, 1010, -0.093, 0.32))
 canvas.alpha_composite(car)
 canvas.convert("RGB").save(f"{OUT}/tmax_wrap_showroom.png")
