@@ -38,6 +38,29 @@ alpha[floor_shadow] = 0
 trim = xx < 930 + np.clip(yy - 735, 0, None) * 0.55   # floor area left of the front tyre
 alpha[trim] *= np.clip((732 - yy[trim]) / 12, 0, 1)
 
+# remove the chrome AION script badge from the nose (fill from surrounding paint)
+badge = np.zeros((H, W), bool)
+badge[448:482, 462:562] = lum[448:482, 462:562] > 55
+badge = np.array(Image.fromarray((badge * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9))) > 0
+known = (~badge).astype(float)
+
+
+def _blur(a, s):
+    k = np.exp(-0.5 * (np.arange(-3 * s, 3 * s + 1) / s) ** 2)
+    k /= k.sum()
+    a = np.apply_along_axis(lambda r: np.convolve(r, k, mode="same"), 0, a)
+    return np.apply_along_axis(lambda r: np.convolve(r, k, mode="same"), 1, a)
+
+
+win = (slice(410, 520), slice(420, 610))   # work on a local window only
+for _ in range(3):   # a few passes of normalised-convolution infill
+    kb = _blur(known[win], 6) + 1e-6
+    for c in range(3):
+        fill = _blur(rgb[win][..., c] * known[win], 6) / kb
+        rgb[win][..., c] = np.where(badge[win], fill, rgb[win][..., c])
+    known[win] = np.maximum(known[win], (kb > 0.5) * badge[win])
+lum = rgb.mean(axis=2)
+
 
 def poly_mask(pts, blur=1.5):
     m = Image.new("L", (W, H), 0)
@@ -224,13 +247,13 @@ L, d = blank()
 for k in range(5):
     for i in range(80):
         x = 360 + i * 4.6
-        y = 538 + k * 5 - 12 * math.sin((x - 360) / 70 + k * 0.4) - (x - 360) * 0.03
+        y = 530 + k * 5 - 12 * math.sin((x - 360) / 70 + k * 0.4) - (x - 360) * 0.03
         r = 0.9 + 0.5 * smooth(360, 700, x)
         d.ellipse([x - r, y - r, x + r, y + r], fill=255)
 apply(arr(L, 0.3), BLUE_LT, 0.9)
 
 # gold swoosh just under the hood shut-line, tapering at both ends
-pts = [(370, 462), (420, 430), (480, 410), (560, 400), (680, 397), (800, 397), (900, 400), (948, 404)]
+pts = [(470, 412), (480, 410), (560, 400), (680, 397), (800, 397), (900, 400), (948, 404)]
 SS = 4   # supersample for a smooth tapered stroke
 big = Image.new("L", (W * SS, H * SS), 0)
 bd = ImageDraw.Draw(big)
@@ -241,7 +264,7 @@ for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
         dense.append((x1 + (x2 - x1) * u, y1 + (y2 - y1) * u + 8))
 dense.append((pts[-1][0], pts[-1][1] + 8))
 for x, y in dense:
-    t = (x - 370) / (948 - 370)
+    t = (x - 470) / (948 - 470)
     w = 0.6 + 2.2 * math.sin(math.pi * t)
     bd.ellipse([(x - w) * SS, (y - w) * SS, (x + w) * SS, (y + w) * SS], fill=255)
 L = big.resize((W, H), Image.LANCZOS)
@@ -249,7 +272,7 @@ swoosh = arr(L, 0.8)
 put(swoosh, GOLD_A * 0.85 + GOLD_B * 0.15, 0.95)
 
 # blue halo + gold TMAX across the nose, under the AION badge
-fa, fcol = gold_logo(218, (394, 471), 0.02)
+fa, fcol = gold_logo(240, (390, 446), 0.02)
 halo = arr(Image.fromarray((fa * 255).astype(np.uint8)), 7)
 put(halo, BLUE_LT, 0.55)
 put(np.roll(arr(Image.fromarray((fa * 255).astype(np.uint8)), 3), (3, 3), axis=(0, 1)), np.zeros(3), 0.7)
