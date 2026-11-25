@@ -22,6 +22,7 @@ BLUE_LT = np.array([70, 150, 255], float)   # wave dots / highlights
 GOLD_A, GOLD_B = np.array([255, 214, 110.]), np.array([190, 130, 35.])
 FONT_LOGO = "/usr/share/fonts/truetype/freefont/FreeSansBoldOblique.ttf"
 FONT_SUB = "/usr/share/fonts/opentype/inter/Inter-SemiBoldItalic.otf"
+FONT_TAGLINE = "/usr/share/fonts/truetype/freefont/FreeSerifItalic.ttf"  # flared italic, like the brand tagline
 SLOPE = -0.075            # side body lines rise toward the rear
 rng = random.Random(7)
 
@@ -166,10 +167,26 @@ def gold_text(text, size, pos, slope, track=4):
     return arr(m, 0.6), GOLD_A * (1 - t) + GOLD_B * t
 
 
-def sub_text(text, size, pos, slope, track=1):
+LOGO = Image.open(__file__.rsplit("/", 1)[0] + "/tmax_logo_mask.png"
+                  if "/" in __file__ else "tmax_logo_mask.png").convert("L")
+
+
+def gold_logo(width, pos, slope):
+    """Return (alpha, colour) for the real TMAX mark, gold, sheared to the body."""
+    h = round(width * LOGO.size[1] / LOGO.size[0])
+    m = Image.new("L", (W, H), 0)
+    m.paste(LOGO.resize((width, h), Image.LANCZOS), pos)
+    m = shear(m, pos[0], slope)
+    top, bot = m.getbbox()[1], m.getbbox()[3]
+    t = np.clip((yy - top) / max(bot - top, 1), 0, 1)[..., None]
+    t = 0.5 - 0.5 * np.cos(t * math.pi * 2.2)       # banded metallic sheen
+    return arr(m, 0.4), GOLD_A * (1 - t) + GOLD_B * t
+
+
+def sub_text(text, size, pos, slope, track=1, font_path=FONT_SUB):
     m = Image.new("L", (W, H), 0)
     dd = ImageDraw.Draw(m)
-    font = ImageFont.truetype(FONT_SUB, size)
+    font = ImageFont.truetype(font_path, size)
     x, y = pos
     for ch in text:
         dd.text((x, y), ch, font=font, fill=255)
@@ -183,11 +200,12 @@ def put(a, col, strength=1.0):
     out = out * (1 - aa) + (col + detail * 1.5) * aa
 
 
-ga, gcol = gold_text("TMAX", 118, (1165, 445), SLOPE)
+ga, gcol = gold_logo(340, (1150, 430), SLOPE)
 drop = np.roll(arr(Image.fromarray((ga * 255).astype(np.uint8)), 5), (4, 4), axis=(0, 1))
 put(drop, np.zeros(3), 0.75)
 put(ga, gcol)
-put(sub_text("ENERGY DRINK", 24, (1250, 420), SLOPE), np.array([238, 240, 246.]), 0.95)
+put(sub_text("ENERGY DRINK", 23, (1298, 419), SLOPE, track=1, font_path=FONT_TAGLINE),
+    np.array([238, 240, 246.]), 0.95)
 
 # --- 6. front: artistic nose logo -------------------------------------------
 # honeycomb breaking up from the headlight toward the logo
@@ -231,7 +249,7 @@ swoosh = arr(L, 0.8)
 put(swoosh, GOLD_A * 0.85 + GOLD_B * 0.15, 0.95)
 
 # blue halo + gold TMAX across the nose, under the AION badge
-fa, fcol = gold_text("TMAX", 74, (392, 468), 0.02, track=3)
+fa, fcol = gold_logo(218, (394, 471), 0.02)
 halo = arr(Image.fromarray((fa * 255).astype(np.uint8)), 7)
 put(halo, BLUE_LT, 0.55)
 put(np.roll(arr(Image.fromarray((fa * 255).astype(np.uint8)), 3), (3, 3), axis=(0, 1)), np.zeros(3), 0.7)
