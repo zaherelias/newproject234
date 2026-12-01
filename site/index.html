@@ -65,6 +65,22 @@ header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--b
 .card-id dt{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
 .card-id dd{margin:2px 0 0;font-weight:500}
 
+.portrait{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 20%;border-radius:10px;display:block;margin-bottom:20px;background:var(--surface-2)}
+.photo-fig{margin:24px 0 0}
+.photo-fig img{width:100%;height:auto;border-radius:12px;display:block;aspect-ratio:4/3;object-fit:cover;object-position:center 30%}
+.photo-fig figcaption,.media figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+.media-grid{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:640px){.media-grid{grid-template-columns:repeat(2,1fr)}}
+.media{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.media img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--surface-2)}
+.media .body{padding:16px 18px}
+.media .when{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--gold)}
+.media h3{font-family:Inter,sans-serif;font-size:16px;font-weight:600;margin:4px 0 6px;line-height:1.4}
+.media p{margin:0 0 8px;font-size:14.5px;color:var(--muted)}
+.media a{font-size:14px;font-weight:600}
+.press{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px}
+.press li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:15px}
+.press span{display:block;font-size:13px;color:var(--muted)}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:48px}
 @media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
@@ -146,6 +162,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <li><a href="#about">About</a></li>
       <li><a href="#expertise">Expertise</a></li>
       <li><a href="#reviews">Key papers</a></li>
+      <li><a href="#media">In the media</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -161,19 +178,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <span class="eyebrow">Radiation Oncology · Rambam Health Care Campus</span>
           <h1>Prof. Salem Billan, MD</h1>
           <div class="aka">Also written Salim Billan</div>
-          <p class="lead">Radiation oncologist at Rambam Health Care Campus in Haifa, where he leads the Department of Radiation Oncology. His clinical and research work covers head and neck cancer, nasopharyngeal carcinoma, rectal cancer, prostate radiotherapy and how cancer is treated in the immunotherapy era.</p>
+          <p class="lead">Specialist in clinical oncology and radiotherapy. He directs the Radiotherapy Institute and the Head and Neck Tumor Unit at Rambam Health Care Campus in Haifa. His clinical and research work covers head and neck cancer, nasopharyngeal carcinoma, rectal cancer, prostate radiotherapy and how cancer is treated in the immunotherapy era.</p>
           <div class="btns">
             <a class="btn primary" href="#reviews">Read his key papers</a>
             <a class="btn ghost" href="#publications">All publications</a>
           </div>
         </div>
         <aside class="card-id" aria-label="Profile summary">
-          <div class="monogram" aria-hidden="true">SB</div>
+          <img class="portrait" src="img/portrait.jpg" alt="Prof. Salem Billan" width="600" height="400">
           <dl>
-            <div><dt>Position</dt><dd>Director, Radiation Oncology</dd></div>
+            <div><dt>Position</dt><dd>Director, Radiotherapy Institute · Head, Head &amp; Neck Tumor Unit</dd></div>
             <div><dt>Institution</dt><dd>Joseph Fishman Oncology Center, Rambam Health Care Campus, Haifa</dd></div>
-            <div><dt>Academic</dt><dd>Ruth &amp; Bruce Rappaport Faculty of Medicine, Technion</dd></div>
-            <div><dt>International</dt><dd>Princess Margaret Cancer Centre, Toronto (2016 affiliation)</dd></div>
+            <div><dt>Academic</dt><dd>Clinical Associate Professor, Rappaport Faculty of Medicine, Technion</dd></div>
+            <div><dt>Leadership</dt><dd>Chair, Israeli Head &amp; Neck Cancer Society</dd></div>
+            <div><dt>Training</dt><dd>MD with honours, University of Turin · Fellowship, Princess Margaret Hospital, Toronto</dd></div>
           </dl>
         </aside>
       </div>
@@ -190,9 +208,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="wrap two">
       <div>
         <h2>About</h2>
-        <p>Prof. Salem Billan heads radiation oncology at Rambam Health Care Campus, the largest medical centre in northern Israel. Rambam's Joseph Fishman Oncology Center sees more than 3,000 new patients every year.</p>
+        <p>Prof. Salem Billan is a specialist in clinical oncology and radiotherapy. He directs the Radiotherapy Institute at Rambam Health Care Campus, the largest medical centre in northern Israel, and heads its Head and Neck Tumor Unit. He is a Clinical Associate Professor at the Technion's Rappaport Faculty of Medicine.</p>
+        <p>He earned his medical degree with honours at the University of Turin in Italy and trained in oncology at Rambam. He then completed a fellowship in head and neck cancer at Princess Margaret Hospital in Toronto. He previously directed the radiotherapy institute at Augusta Victoria Hospital in Jerusalem. He also consults in oncology for the Holy Family Hospital in Nazareth and directs oncology at the Italian Hospital in Haifa.</p>
+        <p>Nationally, he chairs the Israeli Head and Neck Cancer Society and oversees the national board exam in radiotherapy. He sits on the Ministry of Health committee for clinical trials and on the National Oncology Council. He is principal investigator on many clinical trials, including international multicentre studies of immunotherapy, small-molecule inhibitors and biological therapies. He is a member of the EORTC radiation oncology group, AROME, ISCORT, ASTRO and ESTRO, and the Technion has given him several awards for excellence in teaching.</p>
         <p>He works across specialties, especially with the head and neck surgery team led by Prof. Ziv Gil. Together they have written on surgery, systemic therapy and radiotherapy for complex tumours. He also helped run Rambam's cancer care training partnership with Augusta Victoria Hospital in East Jerusalem. The Lancet Oncology published a paper on that program in 2019.</p>
         <p>His research is clinical and practical. It looks at how to sequence and combine treatments, at side effects and how to prevent them, at outcomes for patients in northern Israel, and at supportive care during radiotherapy.</p>
+        <figure class="photo-fig">
+          <img src="img/linac.jpg" alt="Prof. Billan in a treatment room with a linear accelerator at Rambam's Radiotherapy Institute" width="800" height="570" loading="lazy">
+          <figcaption>In a treatment room at Rambam's Radiotherapy Institute</figcaption>
+        </figure>
       </div>
       <div>
         <h3 style="font-size:20px;margin-bottom:16px">Milestones</h3>
@@ -202,8 +226,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <li><b>2016</b><span>Review of external beam radiation in thyroid cancer, written at Princess Margaret Hospital, Toronto</span></li>
           <li><b>2019</b><span>Lancet Oncology paper on the Rambam–Augusta Victoria cancer care partnership</span></li>
           <li><b>2020</b><span>First author: "Treatment after progression in the era of immunotherapy", <i>The Lancet Oncology</i></span></li>
+          <li><b>Earlier</b><span>Director of the radiotherapy institute at Augusta Victoria Hospital, Jerusalem</span></li>
           <li><b>2022–2025</b><span>Senior author on studies in rectal, nasopharyngeal and prostate cancer and in supportive care</span></li>
         </ul>
+        <figure class="photo-fig">
+          <img src="img/office.jpg" alt="Prof. Billan at his desk" width="541" height="473" loading="lazy">
+          <figcaption>At his office at Rambam</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -290,6 +319,37 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
   </section>
 
+  <section id="media">
+    <div class="wrap">
+      <h2>In the media</h2>
+      <p class="sub">TV interviews and press coverage in which Prof. Billan explains new developments in cancer care to the public.</p>
+      <div class="media-grid">
+        <figure class="media">
+          <img src="img/tv-4-eyes.jpg" alt="Prof. Billan being interviewed on the 4 Eyes programme" width="1072" height="599" loading="lazy">
+          <figcaption class="body"><span class="when">May 2025 · Medical Media Digital</span><h3>Guest on "4 Eyes" (4 Einayim)</h3><p>A long-form interview on current advances in oncology.</p><a href="https://vimeo.com/1091644134/db8822b313" target="_blank" rel="noopener">Watch the interview →</a></figcaption>
+        </figure>
+        <figure class="media">
+          <img src="img/tv-radiation.jpg" alt="Prof. Billan in a TV interview about radiation treatment for cancer" width="1200" height="674" loading="lazy">
+          <figcaption class="body"><span class="when">TV interview</span><h3>Radiation treatments for cancerous tumours</h3><p>He explains how modern radiotherapy is planned and delivered at Rambam's oncology centre.</p><a href="https://www.youtube.com/watch?v=wbkRcx_czRM" target="_blank" rel="noopener">Watch on YouTube →</a></figcaption>
+        </figure>
+        <figure class="media">
+          <img src="img/tv-carasso.jpg" alt="Prof. Billan in the TV studio with Prof. Rafi Carasso" width="600" height="400" loading="lazy">
+          <figcaption class="body"><span class="when">Head &amp; Neck Cancer Awareness Month</span><h3>With Prof. Rafi Carasso on "Chaim Bari"</h3><p>On early signs, diagnosis and treatment of head and neck cancer.</p><a href="https://www.youtube.com/watch?v=ugwrLgmXU7Q" target="_blank" rel="noopener">Watch on YouTube →</a></figcaption>
+        </figure>
+        <figure class="media">
+          <img style="object-position:right center" src="img/tv-experts.jpg" alt="Prof. Billan in a TV studio interview" width="753" height="398" loading="lazy">
+          <figcaption class="body"><span class="when">2025 · Walla Health</span><h3>Why have HPV-related throat cancers risen by more than 200%?</h3><p>On HPV as a leading cause of cancer of the tongue base and tonsils, and on newer treatments that lower the risk of recurrence.</p><a href="https://healthy.walla.co.il/item/3769025" target="_blank" rel="noopener">Read and watch (Hebrew) →</a></figcaption>
+        </figure>
+      </div>
+      <ul class="press">
+        <li><a href="https://www.ynet.co.il/health/article/hjeiy00xcfe" target="_blank" rel="noopener">Even in rare cancers: what advanced testing can reveal</a><span>Ynet · on molecular testing for salivary gland tumours (Hebrew)</span></li>
+        <li><a href="https://www.haaretz.co.il/labels/health/onkofeber/2025-02-25/ty-article-labels/00000195-3c70-d96e-a9d7-fdfee8810000" target="_blank" rel="noopener">A revolutionary technology for healing</a><span>Haaretz · Feb 2025 · high-precision radiation that cuts dozens of sessions down to five (Hebrew)</span></li>
+        <li><a href="https://healthy.walla.co.il/item/3586425" target="_blank" rel="noopener">The future is here: personalised cancer medicine</a><span>Walla Health · on a new test that helps doctors tailor treatment (Hebrew)</span></li>
+        <li><a href="https://www.ynet.co.il/health/article/bjm7v1dr6" target="_blank" rel="noopener">The next threat: a surge in tonsil cancer</a><span>Ynet · HPV and the rise of oropharyngeal cancer in non-smokers (Hebrew)</span></li>
+      </ul>
+    </div>
+  </section>
+
   <section id="publications">
     <div class="wrap">
       <h2>Selected publications</h2>
@@ -307,11 +367,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <section id="contact" style="border-bottom:none">
     <div class="wrap">
       <h2>Contact</h2>
-      <p class="sub">For appointments and referrals, contact Rambam's Radiation Oncology department through the hospital.</p>
+      <p class="sub">To book an appointment, use the contact details listed on Prof. Billan's official website.</p>
       <div class="contact-grid">
         <div class="area"><h3>Clinic</h3><p>Joseph Fishman Oncology Center<br>Rambam Health Care Campus<br>8 HaAliya HaShniya St., Haifa, Israel</p></div>
-        <div class="area"><h3>Hospital</h3><p><a href="https://www.rambam.org.il/en/" target="_blank" rel="noopener">rambam.org.il</a></p></div>
-        <div class="area"><h3>Research profiles</h3><p><a href="https://scholar.google.com/citations?user=FD4G9hUAAAAJ" target="_blank" rel="noopener">Google Scholar</a><br><a href="https://www.researchgate.net/profile/Salem-Billan" target="_blank" rel="noopener">ResearchGate</a></p></div>
+        <div class="area"><h3>Appointments</h3><p><a href="tel:+972544961538">054-496-1538</a><br><a href="mailto:saaalm@yahoo.com">saaalm@yahoo.com</a><br><a href="https://salembillan.co.il/" target="_blank" rel="noopener">salembillan.co.il</a> (official site, Hebrew)</p></div>
+        <div class="area"><h3>Research profiles</h3><p><a href="https://scholar.google.com/citations?user=FD4G9hUAAAAJ" target="_blank" rel="noopener">Google Scholar</a><br><a href="https://www.researchgate.net/profile/Salem-Billan" target="_blank" rel="noopener">ResearchGate</a><br><a href="https://x.com/BillanSalem" target="_blank" rel="noopener">X (@BillanSalem)</a></p></div>
       </div>
     </div>
   </section>
@@ -319,7 +379,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <footer>
   <div class="wrap">
-    <span>Unofficial profile compiled from public sources, <span id="yr"></span>. Not affiliated with or endorsed by Rambam Health Care Campus.</span>
+    <span>Unofficial profile compiled from public sources, <span id="yr"></span>. Not affiliated with or endorsed by Rambam Health Care Campus. Photos: <a href="https://salembillan.co.il/" target="_blank" rel="noopener">salembillan.co.il</a>.</span>
     <span>For information only. Not medical advice.</span>
   </div>
 </footer>
