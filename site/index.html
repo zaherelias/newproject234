@@ -1,10 +1,6 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prof. Salem Billan</title>
-<meta name="description" content="Prof. Salem (Salim) Billan — radiation oncologist at Rambam Health Care Campus, Haifa. Clinical focus, research and peer-reviewed publications.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Prof. Salem (Salim) Billan, radiation oncologist at Rambam Health Care Campus, Haifa: clinical focus, research and peer-reviewed publications.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -21,34 +17,47 @@
     --bg:#0d141c; --surface:#141e29; --surface-2:#1a2633;
     --text:#e6edf3; --muted:#9aabbb; --line:#26374a;
     --accent:#5cc3d9; --accent-2:#7fd4e4; --accent-soft:#16323d;
-    --gold:#e0b26a; --shadow:none;
+    --gold:#e0b26a; --shadow:none; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0d141c; --surface:#141e29; --surface-2:#1a2633;
   --text:#e6edf3; --muted:#9aabbb; --line:#26374a;
   --accent:#5cc3d9; --accent-2:#7fd4e4; --accent-soft:#16323d;
-  --gold:#e0b26a; --shadow:none;
+  --gold:#e0b26a; --shadow:none; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.2;margin:0}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
-@media(min-width:720px){.wrap{padding:0 32px}}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.2;margin:0;text-wrap:balance}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+img{max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media(min-width:720px){.wrap{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
+section,.hero{scroll-margin-top:72px}
 
 /* nav */
-header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:var(--bg)}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
 .brand{font-family:"Source Serif 4",serif;font-weight:600;font-size:18px;color:var(--text);text-decoration:none;white-space:nowrap}
 .nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
 .nav ul a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
 .nav ul a:hover{color:var(--accent)}
-@media(max-width:640px){.nav ul{display:none}}
+@media(max-width:720px){
+  .nav .wrap{flex-wrap:wrap;height:auto;padding-block:10px 0;row-gap:6px}
+  .nav ul{order:3;flex:1 0 100%;min-width:0;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+  .nav ul::-webkit-scrollbar{display:none}
+  .nav ul a{display:inline-block;white-space:nowrap;padding:7px 12px;border-radius:999px;background:var(--surface-2);font-size:13.5px}
+  section,.hero{scroll-margin-top:112px}
+}
 
 /* hero */
-.hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+.hero{padding-block:72px 56px;border-bottom:1px solid var(--line)}
+@media(max-width:720px){.hero{padding-block:36px 40px}.card-id{padding:20px}}
+.hero .grid>*{min-width:0}
 .hero .grid{display:grid;gap:40px;align-items:center}
 @media(min-width:820px){.hero .grid{grid-template-columns:1.5fr 1fr}}
 .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
@@ -56,7 +65,7 @@ header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--b
 .hero .aka{color:var(--muted);font-size:15px;margin-top:6px}
 .hero p.lead{font-size:18px;color:var(--muted);max-width:56ch;margin:20px 0 28px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--accent)}
+.btn{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--accent)}
 .btn.primary{background:var(--accent);color:var(--bg)}
 .btn.ghost{color:var(--accent)}
 .card-id{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:var(--shadow)}
@@ -85,16 +94,18 @@ header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--b
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:48px}
 @media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
 .stat{background:var(--surface);padding:20px}
-.stat b{display:block;font-family:"Source Serif 4",serif;font-size:30px;font-weight:600;color:var(--accent)}
+.stat b{display:block;font-family:"Source Serif 4",serif;font-size:clamp(21px,5.2vw,30px);line-height:1.2;font-weight:600;color:var(--accent)}
 .stat span{font-size:13px;color:var(--muted)}
 
-section{padding:72px 0;border-bottom:1px solid var(--line)}
+section{padding-block:72px;border-bottom:1px solid var(--line)}
 section h2{font-size:clamp(28px,4vw,36px);margin-bottom:10px}
 .sub{color:var(--muted);max-width:64ch;margin:0 0 36px}
 
 /* about */
 .two{display:grid;gap:32px}
 @media(min-width:820px){.two{grid-template-columns:1.3fr 1fr}}
+.two>*{min-width:0}
+@media(max-width:720px){section{padding-block:48px}.feature{padding:20px}}
 .timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
 .timeline li{position:relative;padding:0 0 20px 22px}
 .timeline li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
@@ -127,11 +138,12 @@ section h2{font-size:clamp(28px,4vw,36px);margin-bottom:10px}
 /* publications */
 .controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
 .controls input{flex:1 1 220px;min-width:0;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit}
-.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.chip{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
 .pubs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pub>div{min-width:0}
 .pub{display:grid;grid-template-columns:64px 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
-.pub .yr{font-family:"Source Serif 4",serif;font-size:20px;font-weight:600;color:var(--accent)}
+.pub .yr{font-variant-numeric:tabular-nums;font-family:"Source Serif 4",serif;font-size:20px;font-weight:600;color:var(--accent)}
 .pub h3{font-family:Inter,sans-serif;font-size:16px;font-weight:600;line-height:1.4;margin-bottom:4px}
 .pub .au{font-size:14px;color:var(--muted)}
 .pub .jr{font-size:14px;margin-top:4px}
@@ -148,12 +160,14 @@ section h2{font-size:clamp(28px,4vw,36px);margin-bottom:10px}
 @media(min-width:720px){.contact-grid{grid-template-columns:repeat(3,1fr)}}
 .contact-grid .area a{word-break:break-word}
 
-footer{padding:32px 0;color:var(--muted);font-size:14px}
+footer{padding-block:32px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.copyrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.copyrow:last-of-type{border-bottom:0}
+.copyrow span{user-select:all;font-weight:500;min-width:0;overflow-wrap:anywhere}
+.copy{flex:none;background:var(--surface-2);border:1px solid var(--line);color:var(--accent);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:34px}
 .theme-toggle{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}
 </style>
-</head>
-<body>
 
 <header class="nav">
   <div class="wrap">
@@ -370,7 +384,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <p class="sub">To book an appointment, use the contact details listed on Prof. Billan's official website.</p>
       <div class="contact-grid">
         <div class="area"><h3>Clinic</h3><p>Joseph Fishman Oncology Center<br>Rambam Health Care Campus<br>8 HaAliya HaShniya St., Haifa, Israel</p></div>
-        <div class="area"><h3>Appointments</h3><p><a href="tel:+972544961538">054-496-1538</a><br><a href="mailto:saaalm@yahoo.com">saaalm@yahoo.com</a><br><a href="https://salembillan.co.il/" target="_blank" rel="noopener">salembillan.co.il</a> (official site, Hebrew)</p></div>
+        <div class="area"><h3>Appointments</h3><div class="copyrow"><span>054-496-1538</span><button class="copy" type="button" data-copy="054-496-1538">Copy</button></div>
+          <div class="copyrow"><span>saaalm@yahoo.com</span><button class="copy" type="button" data-copy="saaalm@yahoo.com">Copy</button></div>
+          <p style="margin-top:10px"><a href="https://salembillan.co.il/" target="_blank" rel="noopener">salembillan.co.il</a> (official site, Hebrew)</p></div>
         <div class="area"><h3>Research profiles</h3><p><a href="https://scholar.google.com/citations?user=FD4G9hUAAAAJ" target="_blank" rel="noopener">Google Scholar</a><br><a href="https://www.researchgate.net/profile/Salem-Billan" target="_blank" rel="noopener">ResearchGate</a><br><a href="https://x.com/BillanSalem" target="_blank" rel="noopener">X (@BillanSalem)</a></p></div>
       </div>
     </div>
@@ -438,6 +454,11 @@ document.getElementById("q").addEventListener("input",render);
 render();
 document.getElementById("yr").textContent=new Date().getFullYear();
 
+document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{
+  const v=b.dataset.copy, done=()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1600)};
+  const sel=()=>{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected";setTimeout(()=>b.textContent="Copy",1600)};
+  try{navigator.clipboard.writeText(v).then(done,sel)}catch(e){sel()}
+}));
 const root=document.documentElement;
 try{const s=localStorage.getItem("theme"); if(s) root.dataset.theme=s;}catch(e){}
 document.getElementById("themeBtn").onclick=()=>{
@@ -446,5 +467,3 @@ document.getElementById("themeBtn").onclick=()=>{
   try{localStorage.setItem("theme",root.dataset.theme);}catch(e){}
 };
 </script>
-</body>
-</html>
