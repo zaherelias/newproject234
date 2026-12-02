@@ -1,9 +1,9 @@
 <title>Prof. Salem Billan</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Prof. Salem (Salim) Billan, radiation oncologist at Rambam Health Care Campus, Haifa: clinical focus, research and peer-reviewed publications.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<meta content="Prof. Salem (Salim) Billan, radiation oncologist at Rambam Health Care Campus, Haifa: clinical focus, research and peer-reviewed publications." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;family=Inter:wght@400;500;600&amp;family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;600&amp;family=Noto+Naskh+Arabic:wght@500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   --bg:#f7f8fa; --surface:#ffffff; --surface-2:#eef2f6;
@@ -27,11 +27,21 @@
   --gold:#e0b26a; --shadow:none; color-scheme:dark;
 }
 *{box-sizing:border-box}
+:root{--f-display:"Source Serif 4",Georgia,serif;--f-body:Inter,system-ui,sans-serif}
+:root[lang="he"]{--f-display:"Frank Ruhl Libre","Source Serif 4",Georgia,serif;--f-body:Heebo,Inter,system-ui,sans-serif}
+:root[lang="ar"]{--f-display:"Noto Naskh Arabic","Source Serif 4",Georgia,serif;--f-body:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
+:root[lang="ar"] body{line-height:1.85}
+:root[lang="ar"] *,:root[lang="he"] .eyebrow,:root[lang="he"] dt,:root[lang="he"] .when,:root[lang="he"] .review h4{letter-spacing:0!important}
+[dir="rtl"] .en{direction:ltr;text-align:right;unicode-bidi:isolate}
+.tools{display:flex;align-items:center;gap:8px}
+.lang{appearance:none;-webkit-appearance:none;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 26px 6px 10px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 9px) 50%;background-size:4px 4px;background-repeat:no-repeat;min-height:34px}
+[dir="rtl"] .lang{padding:6px 10px 6px 26px;background-position:13px 50%,9px 50%;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--f-body);-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.2;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;margin:0;text-wrap:balance}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 img{max-width:100%}
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -42,7 +52,7 @@ section,.hero{scroll-margin-top:72px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:var(--bg)}
 header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-.brand{font-family:"Source Serif 4",serif;font-weight:600;font-size:18px;color:var(--text);text-decoration:none;white-space:nowrap}
+.brand{font-family:var(--f-display);font-weight:600;font-size:18px;color:var(--text);text-decoration:none;white-space:nowrap}
 .nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
 .nav ul a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
 .nav ul a:hover{color:var(--accent)}
@@ -69,7 +79,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;backgroun
 .btn.primary{background:var(--accent);color:var(--bg)}
 .btn.ghost{color:var(--accent)}
 .card-id{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:var(--shadow)}
-.monogram{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-family:"Source Serif 4",serif;font-size:32px;font-weight:600;margin-bottom:18px}
+.monogram{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-family:var(--f-display);font-size:32px;font-weight:600;margin-bottom:18px}
 .card-id dl{margin:0;display:grid;gap:12px}
 .card-id dt{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
 .card-id dd{margin:2px 0 0;font-weight:500}
@@ -84,7 +94,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;backgroun
 .media img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--surface-2)}
 .media .body{padding:16px 18px}
 .media .when{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--gold)}
-.media h3{font-family:Inter,sans-serif;font-size:16px;font-weight:600;margin:4px 0 6px;line-height:1.4}
+.media h3{font-family:var(--f-body);font-size:16px;font-weight:600;margin:4px 0 6px;line-height:1.4}
 .media p{margin:0 0 8px;font-size:14.5px;color:var(--muted)}
 .media a{font-size:14px;font-weight:600}
 .press{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px}
@@ -94,7 +104,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;backgroun
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:48px}
 @media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
 .stat{background:var(--surface);padding:20px}
-.stat b{display:block;font-family:"Source Serif 4",serif;font-size:clamp(21px,5.2vw,30px);line-height:1.2;font-weight:600;color:var(--accent)}
+.stat b{display:block;font-family:var(--f-display);font-size:clamp(21px,5.2vw,30px);line-height:1.2;font-weight:600;color:var(--accent)}
 .stat span{font-size:13px;color:var(--muted)}
 
 section{padding-block:72px;border-bottom:1px solid var(--line)}
@@ -106,9 +116,9 @@ section h2{font-size:clamp(28px,4vw,36px);margin-bottom:10px}
 @media(min-width:820px){.two{grid-template-columns:1.3fr 1fr}}
 .two>*{min-width:0}
 @media(max-width:720px){section{padding-block:48px}.feature{padding:20px}}
-.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
-.timeline li{position:relative;padding:0 0 20px 22px}
-.timeline li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.timeline{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--line)}
+.timeline li{position:relative;padding-block-end:20px;padding-inline-start:22px}
+.timeline li::before{content:"";position:absolute;inset-inline-start:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
 .timeline b{display:block}
 .timeline span{color:var(--muted);font-size:14px}
 
@@ -143,8 +153,8 @@ section h2{font-size:clamp(28px,4vw,36px);margin-bottom:10px}
 .pubs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .pub>div{min-width:0}
 .pub{display:grid;grid-template-columns:64px 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
-.pub .yr{font-variant-numeric:tabular-nums;font-family:"Source Serif 4",serif;font-size:20px;font-weight:600;color:var(--accent)}
-.pub h3{font-family:Inter,sans-serif;font-size:16px;font-weight:600;line-height:1.4;margin-bottom:4px}
+.pub .yr{font-variant-numeric:tabular-nums;font-family:var(--f-display);font-size:20px;font-weight:600;color:var(--accent)}
+.pub h3{font-family:var(--f-body);font-size:16px;font-weight:600;line-height:1.4;margin-bottom:4px}
 .pub .au{font-size:14px;color:var(--muted)}
 .pub .jr{font-size:14px;margin-top:4px}
 .pub .jr i{color:var(--gold);font-style:normal;font-weight:600}
@@ -168,238 +178,223 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .copy{flex:none;background:var(--surface-2);border:1px solid var(--line);color:var(--accent);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:34px}
 .theme-toggle{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}
 </style>
-
 <header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top">Prof. Salem Billan</a>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#expertise">Expertise</a></li>
-      <li><a href="#reviews">Key papers</a></li>
-      <li><a href="#media">In the media</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="theme-toggle" id="themeBtn" type="button" aria-label="Toggle colour theme">Theme</button>
-  </div>
+<div class="wrap">
+<a class="brand" data-i18n="t0" href="#top">Prof. Salem Billan</a>
+<ul>
+<li><a data-i18n="t1" href="#about">About</a></li>
+<li><a data-i18n="t2" href="#expertise">Expertise</a></li>
+<li><a data-i18n="t3" href="#reviews">Key papers</a></li>
+<li><a data-i18n="t4" href="#media">In the media</a></li>
+<li><a data-i18n="t5" href="#publications">Publications</a></li>
+<li><a data-i18n="t6" href="#contact">Contact</a></li>
+</ul>
+<div class="tools"><label class="sr" for="langSel">Language</label><select class="lang" id="langSel" aria-label="Language"><option value="en">English</option><option value="he">עברית</option><option value="ar">العربية</option></select><button aria-label="Toggle colour theme" class="theme-toggle" data-i18n="t7" id="themeBtn" type="button">Theme</button></div>
+</div>
 </header>
-
 <main id="top">
-  <div class="hero">
-    <div class="wrap">
-      <div class="grid">
-        <div>
-          <span class="eyebrow">Radiation Oncology · Rambam Health Care Campus</span>
-          <h1>Prof. Salem Billan, MD</h1>
-          <div class="aka">Also written Salim Billan</div>
-          <p class="lead">Specialist in clinical oncology and radiotherapy. He directs the Radiotherapy Institute and the Head and Neck Tumor Unit at Rambam Health Care Campus in Haifa. His clinical and research work covers head and neck cancer, nasopharyngeal carcinoma, rectal cancer, prostate radiotherapy and how cancer is treated in the immunotherapy era.</p>
-          <div class="btns">
-            <a class="btn primary" href="#reviews">Read his key papers</a>
-            <a class="btn ghost" href="#publications">All publications</a>
-          </div>
-        </div>
-        <aside class="card-id" aria-label="Profile summary">
-          <img class="portrait" src="img/portrait.jpg" alt="Prof. Salem Billan" width="600" height="400">
-          <dl>
-            <div><dt>Position</dt><dd>Director, Radiotherapy Institute · Head, Head &amp; Neck Tumor Unit</dd></div>
-            <div><dt>Institution</dt><dd>Joseph Fishman Oncology Center, Rambam Health Care Campus, Haifa</dd></div>
-            <div><dt>Academic</dt><dd>Clinical Associate Professor, Rappaport Faculty of Medicine, Technion</dd></div>
-            <div><dt>Leadership</dt><dd>Chair, Israeli Head &amp; Neck Cancer Society</dd></div>
-            <div><dt>Training</dt><dd>MD with honours, University of Turin · Fellowship, Princess Margaret Hospital, Toronto</dd></div>
-          </dl>
-        </aside>
-      </div>
-      <div class="stats" role="list">
-        <div class="stat" role="listitem"><b>The Lancet Oncology</b><span>First author, 2020</span></div>
-        <div class="stat" role="listitem"><b>180+</b><span>Citations of the 2020 Lancet Oncology review</span></div>
-        <div class="stat" role="listitem"><b>18</b><span>Papers and abstracts listed on this site</span></div>
-        <div class="stat" role="listitem"><b>2007–2025</b><span>Years of published research</span></div>
-      </div>
-    </div>
-  </div>
-
-  <section id="about">
-    <div class="wrap two">
-      <div>
-        <h2>About</h2>
-        <p>Prof. Salem Billan is a specialist in clinical oncology and radiotherapy. He directs the Radiotherapy Institute at Rambam Health Care Campus, the largest medical centre in northern Israel, and heads its Head and Neck Tumor Unit. He is a Clinical Associate Professor at the Technion's Rappaport Faculty of Medicine.</p>
-        <p>He earned his medical degree with honours at the University of Turin in Italy and trained in oncology at Rambam. He then completed a fellowship in head and neck cancer at Princess Margaret Hospital in Toronto. He previously directed the radiotherapy institute at Augusta Victoria Hospital in Jerusalem. He also consults in oncology for the Holy Family Hospital in Nazareth and directs oncology at the Italian Hospital in Haifa.</p>
-        <p>Nationally, he chairs the Israeli Head and Neck Cancer Society and oversees the national board exam in radiotherapy. He sits on the Ministry of Health committee for clinical trials and on the National Oncology Council. He is principal investigator on many clinical trials, including international multicentre studies of immunotherapy, small-molecule inhibitors and biological therapies. He is a member of the EORTC radiation oncology group, AROME, ISCORT, ASTRO and ESTRO, and the Technion has given him several awards for excellence in teaching.</p>
-        <p>He works across specialties, especially with the head and neck surgery team led by Prof. Ziv Gil. Together they have written on surgery, systemic therapy and radiotherapy for complex tumours. He also helped run Rambam's cancer care training partnership with Augusta Victoria Hospital in East Jerusalem. The Lancet Oncology published a paper on that program in 2019.</p>
-        <p>His research is clinical and practical. It looks at how to sequence and combine treatments, at side effects and how to prevent them, at outcomes for patients in northern Israel, and at supportive care during radiotherapy.</p>
-        <figure class="photo-fig">
-          <img src="img/linac.jpg" alt="Prof. Billan in a treatment room with a linear accelerator at Rambam's Radiotherapy Institute" width="800" height="570" loading="lazy">
-          <figcaption>In a treatment room at Rambam's Radiotherapy Institute</figcaption>
-        </figure>
-      </div>
-      <div>
-        <h3 style="font-size:20px;margin-bottom:16px">Milestones</h3>
-        <ul class="timeline">
-          <li><b>2007–2009</b><span>First-author ASCO abstracts on 3D conformal radiotherapy and induction chemotherapy in head and neck cancer, from Rambam</span></li>
-          <li><b>2013</b><span>First author: TPF induction chemotherapy toxicity study (IMAJ)</span></li>
-          <li><b>2016</b><span>Review of external beam radiation in thyroid cancer, written at Princess Margaret Hospital, Toronto</span></li>
-          <li><b>2019</b><span>Lancet Oncology paper on the Rambam–Augusta Victoria cancer care partnership</span></li>
-          <li><b>2020</b><span>First author: "Treatment after progression in the era of immunotherapy", <i>The Lancet Oncology</i></span></li>
-          <li><b>Earlier</b><span>Director of the radiotherapy institute at Augusta Victoria Hospital, Jerusalem</span></li>
-          <li><b>2022–2025</b><span>Senior author on studies in rectal, nasopharyngeal and prostate cancer and in supportive care</span></li>
-        </ul>
-        <figure class="photo-fig">
-          <img src="img/office.jpg" alt="Prof. Billan at his desk" width="541" height="473" loading="lazy">
-          <figcaption>At his office at Rambam</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="expertise">
-    <div class="wrap">
-      <h2>Clinical &amp; research expertise</h2>
-      <p class="sub">These are the main themes across his published work.</p>
-      <div class="areas">
-        <div class="area"><div class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div><h3>Head &amp; neck cancer</h3><p>Chemoradiation, induction chemotherapy, anti-EGFR therapy, quality of life and second cancers caused by earlier radiation.</p></div>
-        <div class="area"><div class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M12 4v16"/></svg></div><h3>Nasopharyngeal carcinoma</h3><p>HPV-positive disease, risk factors for recurrence, and salvage surgery for recurrent tumours.</p></div>
-        <div class="area"><div class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12c4-8 14-8 18 0-4 8-14 8-18 0z"/></svg></div><h3>Immunotherapy era</h3><p>How to treat patients whose cancer progresses on immune checkpoint inhibitors.</p></div>
-        <div class="area"><div class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div><h3>Rectal cancer</h3><p>Total neoadjuvant therapy, watch-and-wait, and blood markers that may predict response to chemoradiation.</p></div>
-        <div class="area"><div class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="3"/></svg></div><h3>Prostate radiotherapy</h3><p>Rectal spacers in brachytherapy and external beam radiotherapy, used to protect the rectum.</p></div>
-        <div class="area"><div class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 10l7-7 7 7"/></svg></div><h3>Supportive care</h3><p>Photobiomodulation for radiation-induced mucositis and dermatitis, and nutrition during radiotherapy.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="reviews">
-    <div class="wrap">
-      <h2>Key papers, reviewed</h2>
-      <p class="sub">These are short editorial reviews of his most notable papers in major international journals. Each one covers what the paper addresses, what it found and why it matters.</p>
-
-      <article class="feature">
-        <div class="meta"><span class="journal">The Lancet Oncology · 2020</span><span class="tag">First author</span><span class="tag">Immunotherapy</span></div>
-        <h3>Treatment after progression in the era of immunotherapy</h3>
-        <div class="authors">Billan S, Kaidar-Person O, Gil Z. <i>Lancet Oncol.</i> 2020;21(10):e463–e476</div>
-        <div class="review">
-          <div><h4>Question</h4><p>Checkpoint inhibitors are now standard care for many cancers. Many patients still progress on them. What should come next, and does earlier immunotherapy change how later chemotherapy, targeted therapy or radiotherapy works?</p></div>
-          <div><h4>Contribution</h4><p>This review covers the evidence on treatment after progression on immunotherapy. It sets out the options, discusses whether immunotherapy can sensitise tumours to later treatment, and separates true progression from pseudoprogression.</p></div>
-          <div><h4>Significance</h4><p>It is his most-cited paper, with more than 180 citations on Google Scholar. Studies of lung cancer, melanoma and TIL therapy cite it often as a framework for treatment after immunotherapy.</p></div>
-        </div>
-        <div class="links"><a href="https://doi.org/10.1016/S1470-2045(20)30328-4" target="_blank" rel="noopener">doi:10.1016/S1470-2045(20)30328-4</a></div>
-      </article>
-
-      <article class="feature">
-        <div class="meta"><span class="journal">Journal of Gastrointestinal Oncology · 2022</span><span class="tag">Rectal cancer</span></div>
-        <h3>The evolving treatment paradigm of locally advanced rectal cancer: a narrative review</h3>
-        <div class="authors">Awawda M, Taha T, Salman S, Billan S, Hijab A. <i>J Gastrointest Oncol.</i> 2022;13(4):2033–2047</div>
-        <div class="review">
-          <div><h4>Question</h4><p>Treatment of locally advanced rectal cancer has moved beyond chemoradiation followed by surgery. Where does the field stand now?</p></div>
-          <div><h4>Contribution</h4><p>The review covers short-course and long-course radiotherapy, total neoadjuvant therapy, organ preservation (watch-and-wait) and the trials behind each approach.</p></div>
-          <div><h4>Significance</h4><p>It is a practical guide for multidisciplinary tumour boards choosing between treatment sequences. Rambam's team followed it with a 2023 study of lymphocyte markers that may predict response.</p></div>
-        </div>
-        <div class="links"><a href="https://doi.org/10.21037/jgo-22-13" target="_blank" rel="noopener">doi:10.21037/jgo-22-13</a></div>
-      </article>
-
-      <article class="feature">
-        <div class="meta"><span class="journal">Journal of Clinical Medicine · 2023</span><span class="tag">Senior author</span><span class="tag">Nasopharynx</span></div>
-        <h3>Clinical characteristics and outcomes of HPV-positive nasopharyngeal carcinoma in a single-institution cohort</h3>
-        <div class="authors">Awawda M, Salman S, … Billan S. <i>J Clin Med.</i> 2023;12(13):4264</div>
-        <div class="review">
-          <div><h4>Question</h4><p>HPV is well established as a cause of oropharyngeal cancer. Is HPV-positive nasopharyngeal carcinoma a different disease with a different outlook?</p></div>
-          <div><h4>Contribution</h4><p>A retrospective study of 87 patients with nasopharyngeal carcinoma treated at Rambam between 2005 and 2018. It compares patients by HPV status.</p></div>
-          <div><h4>Significance</h4><p>It adds data from a mixed Middle Eastern population to a small literature. A larger Rambam cohort of 181 patients followed, looking at what predicts recurrence.</p></div>
-        </div>
-        <div class="links"><a href="https://doi.org/10.3390/jcm12134264" target="_blank" rel="noopener">doi:10.3390/jcm12134264</a></div>
-      </article>
-
-      <article class="feature">
-        <div class="meta"><span class="journal">Israel Medical Association Journal · 2013</span><span class="tag">First author</span><span class="tag">Head &amp; neck</span></div>
-        <h3>Toxicity of induction chemotherapy with docetaxel, cisplatin and 5-fluorouracil for advanced head and neck cancer</h3>
-        <div class="authors">Billan S, Kaidar-Person O, Atrash F, Doweck I, Haim N, Kuten A, Ronen O. <i>IMAJ.</i> 2013;15(5):299–303</div>
-        <div class="review">
-          <div><h4>Question</h4><p>How toxic is TPF induction chemotherapy for stage III–IV head and neck cancer in routine practice, outside clinical trials?</p></div>
-          <div><h4>Findings</h4><p>53 patients treated between 2007 and 2010. 45% had at least one grade 3–4 complication, about 21% needed a dose reduction, and one patient died during induction. Primary G-CSF prophylaxis cut the rate of neutropenia.</p></div>
-          <div><h4>Significance</h4><p>It gives a clear real-world recommendation: give G-CSF prophylaxis routinely with TPF. Patient safety is a theme that runs through his later work.</p></div>
-        </div>
-        <div class="links"><a href="https://www.ima.org.il/MedicineIMAJ/Article.aspx?aId=2570" target="_blank" rel="noopener">IMAJ article page</a></div>
-      </article>
-
-      <article class="feature">
-        <div class="meta"><span class="journal">Supportive Care in Cancer · 2025</span><span class="tag">Senior author</span><span class="tag">Supportive care</span></div>
-        <h3>From clinic to couch: a pilot study of home-use photobiomodulation for radiation-induced oral mucositis and dermatitis</h3>
-        <div class="authors">Salman S, Abdalla-Aslan R, Awawdi A, Tarabeih R, … Billan S. <i>Support Care Cancer.</i> 2025</div>
-        <div class="review">
-          <div><h4>Question</h4><p>Photobiomodulation can reduce mucositis and radiation dermatitis. Daily clinic visits limit its use. Can patients use it safely at home?</p></div>
-          <div><h4>Contribution</h4><p>A pilot study at the Fishman Oncology Center of home-use devices during radiotherapy, checking whether the approach is feasible and what early results look like.</p></div>
-          <div><h4>Significance</h4><p>It takes supportive care out of the clinic and into patients' homes. That could make a proven intervention available to far more patients.</p></div>
-        </div>
-        <div class="links"><a href="https://doi.org/10.1007/s00520-025-10037-3" target="_blank" rel="noopener">doi:10.1007/s00520-025-10037-3</a></div>
-      </article>
-    </div>
-  </section>
-
-  <section id="media">
-    <div class="wrap">
-      <h2>In the media</h2>
-      <p class="sub">TV interviews and press coverage in which Prof. Billan explains new developments in cancer care to the public.</p>
-      <div class="media-grid">
-        <figure class="media">
-          <img src="img/tv-4-eyes.jpg" alt="Prof. Billan being interviewed on the 4 Eyes programme" width="1072" height="599" loading="lazy">
-          <figcaption class="body"><span class="when">May 2025 · Medical Media Digital</span><h3>Guest on "4 Eyes" (4 Einayim)</h3><p>A long-form interview on current advances in oncology.</p><a href="https://vimeo.com/1091644134/db8822b313" target="_blank" rel="noopener">Watch the interview →</a></figcaption>
-        </figure>
-        <figure class="media">
-          <img src="img/tv-radiation.jpg" alt="Prof. Billan in a TV interview about radiation treatment for cancer" width="1200" height="674" loading="lazy">
-          <figcaption class="body"><span class="when">TV interview</span><h3>Radiation treatments for cancerous tumours</h3><p>He explains how modern radiotherapy is planned and delivered at Rambam's oncology centre.</p><a href="https://www.youtube.com/watch?v=wbkRcx_czRM" target="_blank" rel="noopener">Watch on YouTube →</a></figcaption>
-        </figure>
-        <figure class="media">
-          <img src="img/tv-carasso.jpg" alt="Prof. Billan in the TV studio with Prof. Rafi Carasso" width="600" height="400" loading="lazy">
-          <figcaption class="body"><span class="when">Head &amp; Neck Cancer Awareness Month</span><h3>With Prof. Rafi Carasso on "Chaim Bari"</h3><p>On early signs, diagnosis and treatment of head and neck cancer.</p><a href="https://www.youtube.com/watch?v=ugwrLgmXU7Q" target="_blank" rel="noopener">Watch on YouTube →</a></figcaption>
-        </figure>
-        <figure class="media">
-          <img style="object-position:right center" src="img/tv-experts.jpg" alt="Prof. Billan in a TV studio interview" width="753" height="398" loading="lazy">
-          <figcaption class="body"><span class="when">2025 · Walla Health</span><h3>Why have HPV-related throat cancers risen by more than 200%?</h3><p>On HPV as a leading cause of cancer of the tongue base and tonsils, and on newer treatments that lower the risk of recurrence.</p><a href="https://healthy.walla.co.il/item/3769025" target="_blank" rel="noopener">Read and watch (Hebrew) →</a></figcaption>
-        </figure>
-      </div>
-      <ul class="press">
-        <li><a href="https://www.ynet.co.il/health/article/hjeiy00xcfe" target="_blank" rel="noopener">Even in rare cancers: what advanced testing can reveal</a><span>Ynet · on molecular testing for salivary gland tumours (Hebrew)</span></li>
-        <li><a href="https://www.haaretz.co.il/labels/health/onkofeber/2025-02-25/ty-article-labels/00000195-3c70-d96e-a9d7-fdfee8810000" target="_blank" rel="noopener">A revolutionary technology for healing</a><span>Haaretz · Feb 2025 · high-precision radiation that cuts dozens of sessions down to five (Hebrew)</span></li>
-        <li><a href="https://healthy.walla.co.il/item/3586425" target="_blank" rel="noopener">The future is here: personalised cancer medicine</a><span>Walla Health · on a new test that helps doctors tailor treatment (Hebrew)</span></li>
-        <li><a href="https://www.ynet.co.il/health/article/bjm7v1dr6" target="_blank" rel="noopener">The next threat: a surge in tonsil cancer</a><span>Ynet · HPV and the rise of oropharyngeal cancer in non-smokers (Hebrew)</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="publications">
-    <div class="wrap">
-      <h2>Selected publications</h2>
-      <p class="sub">These are peer-reviewed papers and conference abstracts. Search by keyword, or filter by topic.</p>
-      <div class="controls">
-        <input id="q" type="search" placeholder="Search title, journal or co-author…" aria-label="Search publications">
-        <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
-      </div>
-      <ul class="pubs" id="pubs"></ul>
-      <p class="empty" id="empty" hidden>No publications match that search.</p>
-      <p class="disclaimer">This list was put together from public bibliographic sources and may not be complete. For the full record, search PubMed for <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Billan+S%5BAuthor%5D" target="_blank" rel="noopener">Billan S[Author]</a> or see his <a href="https://scholar.google.com/citations?user=FD4G9hUAAAAJ" target="_blank" rel="noopener">Google Scholar profile</a>.</p>
-    </div>
-  </section>
-
-  <section id="contact" style="border-bottom:none">
-    <div class="wrap">
-      <h2>Contact</h2>
-      <p class="sub">To book an appointment, use the contact details listed on Prof. Billan's official website.</p>
-      <div class="contact-grid">
-        <div class="area"><h3>Clinic</h3><p>Joseph Fishman Oncology Center<br>Rambam Health Care Campus<br>8 HaAliya HaShniya St., Haifa, Israel</p></div>
-        <div class="area"><h3>Appointments</h3><div class="copyrow"><span>054-496-1538</span><button class="copy" type="button" data-copy="054-496-1538">Copy</button></div>
-          <div class="copyrow"><span>saaalm@yahoo.com</span><button class="copy" type="button" data-copy="saaalm@yahoo.com">Copy</button></div>
-          <p style="margin-top:10px"><a href="https://salembillan.co.il/" target="_blank" rel="noopener">salembillan.co.il</a> (official site, Hebrew)</p></div>
-        <div class="area"><h3>Research profiles</h3><p><a href="https://scholar.google.com/citations?user=FD4G9hUAAAAJ" target="_blank" rel="noopener">Google Scholar</a><br><a href="https://www.researchgate.net/profile/Salem-Billan" target="_blank" rel="noopener">ResearchGate</a><br><a href="https://x.com/BillanSalem" target="_blank" rel="noopener">X (@BillanSalem)</a></p></div>
-      </div>
-    </div>
-  </section>
+<div class="hero">
+<div class="wrap">
+<div class="grid">
+<div>
+<span class="eyebrow" data-i18n="t8">Radiation Oncology · Rambam Health Care Campus</span>
+<h1 data-i18n="t9">Prof. Salem Billan, MD</h1>
+<div class="aka" data-i18n="t10">Also written Salim Billan</div>
+<p class="lead" data-i18n="t11">Specialist in clinical oncology and radiotherapy. He directs the Radiotherapy Institute and the Head and Neck Tumor Unit at Rambam Health Care Campus in Haifa. His clinical and research work covers head and neck cancer, nasopharyngeal carcinoma, rectal cancer, prostate radiotherapy and how cancer is treated in the immunotherapy era.</p>
+<div class="btns">
+<a class="btn primary" data-i18n="t12" href="#reviews">Read his key papers</a>
+<a class="btn ghost" data-i18n="t13" href="#publications">All publications</a>
+</div>
+</div>
+<aside aria-label="Profile summary" class="card-id">
+<img alt="Prof. Salem Billan" class="portrait" height="400" src="img/portrait.jpg" width="600"/>
+<dl>
+<div><dt data-i18n="t14">Position</dt><dd data-i18n="t15">Director, Radiotherapy Institute · Head, Head &amp; Neck Tumor Unit</dd></div>
+<div><dt data-i18n="t16">Institution</dt><dd data-i18n="t17">Joseph Fishman Oncology Center, Rambam Health Care Campus, Haifa</dd></div>
+<div><dt data-i18n="t18">Academic</dt><dd data-i18n="t19">Clinical Associate Professor, Rappaport Faculty of Medicine, Technion</dd></div>
+<div><dt data-i18n="t20">Leadership</dt><dd data-i18n="t21">Chair, Israeli Head &amp; Neck Cancer Society</dd></div>
+<div><dt data-i18n="t22">Training</dt><dd data-i18n="t23">MD with honours, University of Turin · Fellowship, Princess Margaret Hospital, Toronto</dd></div>
+</dl>
+</aside>
+</div>
+<div class="stats" role="list">
+<div class="stat" role="listitem"><b>The Lancet Oncology</b><span data-i18n="t25">First author, 2020</span></div>
+<div class="stat" role="listitem"><b>180+</b><span data-i18n="t27">Citations of the 2020 Lancet Oncology review</span></div>
+<div class="stat" role="listitem"><b>18</b><span data-i18n="t29">Papers and abstracts listed on this site</span></div>
+<div class="stat" role="listitem"><b>2007–2025</b><span data-i18n="t31">Years of published research</span></div>
+</div>
+</div>
+</div>
+<section id="about">
+<div class="wrap two">
+<div>
+<h2 data-i18n="t32">About</h2>
+<p data-i18n="t33">Prof. Salem Billan is a specialist in clinical oncology and radiotherapy. He directs the Radiotherapy Institute at Rambam Health Care Campus, the largest medical centre in northern Israel, and heads its Head and Neck Tumor Unit. He is a Clinical Associate Professor at the Technion's Rappaport Faculty of Medicine.</p>
+<p data-i18n="t34">He earned his medical degree with honours at the University of Turin in Italy and trained in oncology at Rambam. He then completed a fellowship in head and neck cancer at Princess Margaret Hospital in Toronto. He previously directed the radiotherapy institute at Augusta Victoria Hospital in Jerusalem. He also consults in oncology for the Holy Family Hospital in Nazareth and directs oncology at the Italian Hospital in Haifa.</p>
+<p data-i18n="t35">Nationally, he chairs the Israeli Head and Neck Cancer Society and oversees the national board exam in radiotherapy. He sits on the Ministry of Health committee for clinical trials and on the National Oncology Council. He is principal investigator on many clinical trials, including international multicentre studies of immunotherapy, small-molecule inhibitors and biological therapies. He is a member of the EORTC radiation oncology group, AROME, ISCORT, ASTRO and ESTRO, and the Technion has given him several awards for excellence in teaching.</p>
+<p data-i18n="t36">He works across specialties, especially with the head and neck surgery team led by Prof. Ziv Gil. Together they have written on surgery, systemic therapy and radiotherapy for complex tumours. He also helped run Rambam's cancer care training partnership with Augusta Victoria Hospital in East Jerusalem. The Lancet Oncology published a paper on that program in 2019.</p>
+<p data-i18n="t37">His research is clinical and practical. It looks at how to sequence and combine treatments, at side effects and how to prevent them, at outcomes for patients in northern Israel, and at supportive care during radiotherapy.</p>
+<figure class="photo-fig">
+<img alt="Prof. Billan in a treatment room with a linear accelerator at Rambam's Radiotherapy Institute" height="570" loading="lazy" src="img/linac.jpg" width="800"/>
+<figcaption data-i18n="t38">In a treatment room at Rambam's Radiotherapy Institute</figcaption>
+</figure>
+</div>
+<div>
+<h3 data-i18n="t39" style="font-size:20px;margin-bottom:16px">Milestones</h3>
+<ul class="timeline">
+<li><b>2007–2009</b><span data-i18n="t41">First-author ASCO abstracts on 3D conformal radiotherapy and induction chemotherapy in head and neck cancer, from Rambam</span></li>
+<li><b>2013</b><span data-i18n="t43">First author: TPF induction chemotherapy toxicity study (IMAJ)</span></li>
+<li><b>2016</b><span data-i18n="t45">Review of external beam radiation in thyroid cancer, written at Princess Margaret Hospital, Toronto</span></li>
+<li><b>2019</b><span data-i18n="t47">Lancet Oncology paper on the Rambam–Augusta Victoria cancer care partnership</span></li>
+<li><b>2020</b><span data-i18n="t49">First author: "Treatment after progression in the era of immunotherapy", <i>The Lancet Oncology</i></span></li>
+<li><b data-i18n="t50">Earlier</b><span data-i18n="t51">Director of the radiotherapy institute at Augusta Victoria Hospital, Jerusalem</span></li>
+<li><b>2022–2025</b><span data-i18n="t53">Senior author on studies in rectal, nasopharyngeal and prostate cancer and in supportive care</span></li>
+</ul>
+<figure class="photo-fig">
+<img alt="Prof. Billan at his desk" height="473" loading="lazy" src="img/office.jpg" width="541"/>
+<figcaption data-i18n="t54">At his office at Rambam</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section id="expertise">
+<div class="wrap">
+<h2 data-i18n="t55">Clinical &amp; research expertise</h2>
+<p class="sub" data-i18n="t56">These are the main themes across his published work.</p>
+<div class="areas">
+<div class="area"><div aria-hidden="true" class="ic"><svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle></svg></div><h3 data-i18n="t57">Head &amp; neck cancer</h3><p data-i18n="t58">Chemoradiation, induction chemotherapy, anti-EGFR therapy, quality of life and second cancers caused by earlier radiation.</p></div>
+<div class="area"><div aria-hidden="true" class="ic"><svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M4 12h16M12 4v16"></path></svg></div><h3 data-i18n="t59">Nasopharyngeal carcinoma</h3><p data-i18n="t60">HPV-positive disease, risk factors for recurrence, and salvage surgery for recurrent tumours.</p></div>
+<div class="area"><div aria-hidden="true" class="ic"><svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M3 12c4-8 14-8 18 0-4 8-14 8-18 0z"></path></svg></div><h3 data-i18n="t61">Immunotherapy era</h3><p data-i18n="t62">How to treat patients whose cancer progresses on immune checkpoint inhibitors.</p></div>
+<div class="area"><div aria-hidden="true" class="ic"><svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M4 6h16M4 12h10M4 18h6"></path></svg></div><h3 data-i18n="t63">Rectal cancer</h3><p data-i18n="t64">Total neoadjuvant therapy, watch-and-wait, and blood markers that may predict response to chemoradiation.</p></div>
+<div class="area"><div aria-hidden="true" class="ic"><svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><rect height="14" rx="3" width="14" x="5" y="5"></rect></svg></div><h3 data-i18n="t65">Prostate radiotherapy</h3><p data-i18n="t66">Rectal spacers in brachytherapy and external beam radiotherapy, used to protect the rectum.</p></div>
+<div class="area"><div aria-hidden="true" class="ic"><svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M12 3v18M5 10l7-7 7 7"></path></svg></div><h3 data-i18n="t67">Supportive care</h3><p data-i18n="t68">Photobiomodulation for radiation-induced mucositis and dermatitis, and nutrition during radiotherapy.</p></div>
+</div>
+</div>
+</section>
+<section id="reviews">
+<div class="wrap">
+<h2 data-i18n="t69">Key papers, reviewed</h2>
+<p class="sub" data-i18n="t70">These are short editorial reviews of his most notable papers in major international journals. Each one covers what the paper addresses, what it found and why it matters.</p>
+<article class="feature">
+<div class="meta"><span class="journal en">The Lancet Oncology · 2020</span><span class="tag" data-i18n="t71">First author</span><span class="tag" data-i18n="t72">Immunotherapy</span></div>
+<h3 class="en">Treatment after progression in the era of immunotherapy</h3>
+<div class="authors en">Billan S, Kaidar-Person O, Gil Z. <i>Lancet Oncol.</i> 2020;21(10):e463–e476</div>
+<div class="review">
+<div><h4 data-i18n="t74">Question</h4><p data-i18n="t75">Checkpoint inhibitors are now standard care for many cancers. Many patients still progress on them. What should come next, and does earlier immunotherapy change how later chemotherapy, targeted therapy or radiotherapy works?</p></div>
+<div><h4 data-i18n="t76">Contribution</h4><p data-i18n="t77">This review covers the evidence on treatment after progression on immunotherapy. It sets out the options, discusses whether immunotherapy can sensitise tumours to later treatment, and separates true progression from pseudoprogression.</p></div>
+<div><h4 data-i18n="t78">Significance</h4><p data-i18n="t79">It is his most-cited paper, with more than 180 citations on Google Scholar. Studies of lung cancer, melanoma and TIL therapy cite it often as a framework for treatment after immunotherapy.</p></div>
+</div>
+<div class="links en"><a href="https://doi.org/10.1016/S1470-2045(20)30328-4" rel="noopener" target="_blank">doi:10.1016/S1470-2045(20)30328-4</a></div>
+</article>
+<article class="feature">
+<div class="meta"><span class="journal en">Journal of Gastrointestinal Oncology · 2022</span><span class="tag" data-i18n="t80">Rectal cancer</span></div>
+<h3 class="en">The evolving treatment paradigm of locally advanced rectal cancer: a narrative review</h3>
+<div class="authors en">Awawda M, Taha T, Salman S, Billan S, Hijab A. <i>J Gastrointest Oncol.</i> 2022;13(4):2033–2047</div>
+<div class="review">
+<div><h4 data-i18n="t82">Question</h4><p data-i18n="t83">Treatment of locally advanced rectal cancer has moved beyond chemoradiation followed by surgery. Where does the field stand now?</p></div>
+<div><h4 data-i18n="t84">Contribution</h4><p data-i18n="t85">The review covers short-course and long-course radiotherapy, total neoadjuvant therapy, organ preservation (watch-and-wait) and the trials behind each approach.</p></div>
+<div><h4 data-i18n="t86">Significance</h4><p data-i18n="t87">It is a practical guide for multidisciplinary tumour boards choosing between treatment sequences. Rambam's team followed it with a 2023 study of lymphocyte markers that may predict response.</p></div>
+</div>
+<div class="links en"><a href="https://doi.org/10.21037/jgo-22-13" rel="noopener" target="_blank">doi:10.21037/jgo-22-13</a></div>
+</article>
+<article class="feature">
+<div class="meta"><span class="journal en">Journal of Clinical Medicine · 2023</span><span class="tag" data-i18n="t88">Senior author</span><span class="tag" data-i18n="t89">Nasopharynx</span></div>
+<h3 class="en">Clinical characteristics and outcomes of HPV-positive nasopharyngeal carcinoma in a single-institution cohort</h3>
+<div class="authors en">Awawda M, Salman S, … Billan S. <i>J Clin Med.</i> 2023;12(13):4264</div>
+<div class="review">
+<div><h4 data-i18n="t91">Question</h4><p data-i18n="t92">HPV is well established as a cause of oropharyngeal cancer. Is HPV-positive nasopharyngeal carcinoma a different disease with a different outlook?</p></div>
+<div><h4 data-i18n="t93">Contribution</h4><p data-i18n="t94">A retrospective study of 87 patients with nasopharyngeal carcinoma treated at Rambam between 2005 and 2018. It compares patients by HPV status.</p></div>
+<div><h4 data-i18n="t95">Significance</h4><p data-i18n="t96">It adds data from a mixed Middle Eastern population to a small literature. A larger Rambam cohort of 181 patients followed, looking at what predicts recurrence.</p></div>
+</div>
+<div class="links en"><a href="https://doi.org/10.3390/jcm12134264" rel="noopener" target="_blank">doi:10.3390/jcm12134264</a></div>
+</article>
+<article class="feature">
+<div class="meta"><span class="journal en">Israel Medical Association Journal · 2013</span><span class="tag" data-i18n="t97">First author</span><span class="tag" data-i18n="t98">Head &amp; neck</span></div>
+<h3 class="en">Toxicity of induction chemotherapy with docetaxel, cisplatin and 5-fluorouracil for advanced head and neck cancer</h3>
+<div class="authors en">Billan S, Kaidar-Person O, Atrash F, Doweck I, Haim N, Kuten A, Ronen O. <i>IMAJ.</i> 2013;15(5):299–303</div>
+<div class="review">
+<div><h4 data-i18n="t100">Question</h4><p data-i18n="t101">How toxic is TPF induction chemotherapy for stage III–IV head and neck cancer in routine practice, outside clinical trials?</p></div>
+<div><h4 data-i18n="t102">Findings</h4><p data-i18n="t103">53 patients treated between 2007 and 2010. 45% had at least one grade 3–4 complication, about 21% needed a dose reduction, and one patient died during induction. Primary G-CSF prophylaxis cut the rate of neutropenia.</p></div>
+<div><h4 data-i18n="t104">Significance</h4><p data-i18n="t105">It gives a clear real-world recommendation: give G-CSF prophylaxis routinely with TPF. Patient safety is a theme that runs through his later work.</p></div>
+</div>
+<div class="links en"><a href="https://www.ima.org.il/MedicineIMAJ/Article.aspx?aId=2570" rel="noopener" target="_blank">IMAJ article page</a></div>
+</article>
+<article class="feature">
+<div class="meta"><span class="journal en">Supportive Care in Cancer · 2025</span><span class="tag" data-i18n="t106">Senior author</span><span class="tag" data-i18n="t107">Supportive care</span></div>
+<h3 class="en">From clinic to couch: a pilot study of home-use photobiomodulation for radiation-induced oral mucositis and dermatitis</h3>
+<div class="authors en">Salman S, Abdalla-Aslan R, Awawdi A, Tarabeih R, … Billan S. <i>Support Care Cancer.</i> 2025</div>
+<div class="review">
+<div><h4 data-i18n="t109">Question</h4><p data-i18n="t110">Photobiomodulation can reduce mucositis and radiation dermatitis. Daily clinic visits limit its use. Can patients use it safely at home?</p></div>
+<div><h4 data-i18n="t111">Contribution</h4><p data-i18n="t112">A pilot study at the Fishman Oncology Center of home-use devices during radiotherapy, checking whether the approach is feasible and what early results look like.</p></div>
+<div><h4 data-i18n="t113">Significance</h4><p data-i18n="t114">It takes supportive care out of the clinic and into patients' homes. That could make a proven intervention available to far more patients.</p></div>
+</div>
+<div class="links en"><a href="https://doi.org/10.1007/s00520-025-10037-3" rel="noopener" target="_blank">doi:10.1007/s00520-025-10037-3</a></div>
+</article>
+</div>
+</section>
+<section id="media">
+<div class="wrap">
+<h2 data-i18n="t115">In the media</h2>
+<p class="sub" data-i18n="t116">TV interviews and press coverage in which Prof. Billan explains new developments in cancer care to the public.</p>
+<div class="media-grid">
+<figure class="media">
+<img alt="Prof. Billan being interviewed on the 4 Eyes programme" height="599" loading="lazy" src="img/tv-4-eyes.jpg" width="1072"/>
+<figcaption class="body"><span class="when" data-i18n="t117">May 2025 · Medical Media Digital</span><h3 data-i18n="t118">Guest on "4 Eyes" (4 Einayim)</h3><p data-i18n="t119">A long-form interview on current advances in oncology.</p><a data-i18n="t120" href="https://vimeo.com/1091644134/db8822b313" rel="noopener" target="_blank">Watch the interview →</a></figcaption>
+</figure>
+<figure class="media">
+<img alt="Prof. Billan in a TV interview about radiation treatment for cancer" height="674" loading="lazy" src="img/tv-radiation.jpg" width="1200"/>
+<figcaption class="body"><span class="when" data-i18n="t121">TV interview</span><h3 data-i18n="t122">Radiation treatments for cancerous tumours</h3><p data-i18n="t123">He explains how modern radiotherapy is planned and delivered at Rambam's oncology centre.</p><a data-i18n="t124" href="https://www.youtube.com/watch?v=wbkRcx_czRM" rel="noopener" target="_blank">Watch on YouTube →</a></figcaption>
+</figure>
+<figure class="media">
+<img alt="Prof. Billan in the TV studio with Prof. Rafi Carasso" height="400" loading="lazy" src="img/tv-carasso.jpg" width="600"/>
+<figcaption class="body"><span class="when" data-i18n="t125">Head &amp; Neck Cancer Awareness Month</span><h3 data-i18n="t126">With Prof. Rafi Carasso on "Chaim Bari"</h3><p data-i18n="t127">On early signs, diagnosis and treatment of head and neck cancer.</p><a data-i18n="t128" href="https://www.youtube.com/watch?v=ugwrLgmXU7Q" rel="noopener" target="_blank">Watch on YouTube →</a></figcaption>
+</figure>
+<figure class="media">
+<img alt="Prof. Billan in a TV studio interview" height="398" loading="lazy" src="img/tv-experts.jpg" style="object-position:right center" width="753"/>
+<figcaption class="body"><span class="when" data-i18n="t129">2025 · Walla Health</span><h3 data-i18n="t130">Why have HPV-related throat cancers risen by more than 200%?</h3><p data-i18n="t131">On HPV as a leading cause of cancer of the tongue base and tonsils, and on newer treatments that lower the risk of recurrence.</p><a data-i18n="t132" href="https://healthy.walla.co.il/item/3769025" rel="noopener" target="_blank">Read and watch (Hebrew) →</a></figcaption>
+</figure>
+</div>
+<ul class="press">
+<li><a data-i18n="t133" href="https://www.ynet.co.il/health/article/hjeiy00xcfe" rel="noopener" target="_blank">Even in rare cancers: what advanced testing can reveal</a><span data-i18n="t134">Ynet · on molecular testing for salivary gland tumours (Hebrew)</span></li>
+<li><a data-i18n="t135" href="https://www.haaretz.co.il/labels/health/onkofeber/2025-02-25/ty-article-labels/00000195-3c70-d96e-a9d7-fdfee8810000" rel="noopener" target="_blank">A revolutionary technology for healing</a><span data-i18n="t136">Haaretz · Feb 2025 · high-precision radiation that cuts dozens of sessions down to five (Hebrew)</span></li>
+<li><a data-i18n="t137" href="https://healthy.walla.co.il/item/3586425" rel="noopener" target="_blank">The future is here: personalised cancer medicine</a><span data-i18n="t138">Walla Health · on a new test that helps doctors tailor treatment (Hebrew)</span></li>
+<li><a data-i18n="t139" href="https://www.ynet.co.il/health/article/bjm7v1dr6" rel="noopener" target="_blank">The next threat: a surge in tonsil cancer</a><span data-i18n="t140">Ynet · HPV and the rise of oropharyngeal cancer in non-smokers (Hebrew)</span></li>
+</ul>
+</div>
+</section>
+<section id="publications">
+<div class="wrap">
+<h2 data-i18n="t141">Selected publications</h2>
+<p class="sub" data-i18n="t142">These are peer-reviewed papers and conference abstracts. Search by keyword, or filter by topic.</p>
+<div class="controls">
+<input aria-label="Search publications" id="q" placeholder="Search title, journal or co-author…" type="search"/>
+<div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+</div>
+<ul class="pubs" id="pubs"></ul>
+<p class="empty" data-i18n="t143" hidden="" id="empty">No publications match that search.</p>
+<p class="disclaimer" data-i18n="t144">This list was put together from public bibliographic sources and may not be complete. For the full record, search PubMed for <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Billan+S%5BAuthor%5D" rel="noopener" target="_blank">Billan S[Author]</a> or see his <a href="https://scholar.google.com/citations?user=FD4G9hUAAAAJ" rel="noopener" target="_blank">Google Scholar profile</a>.</p>
+</div>
+</section>
+<section id="contact" style="border-bottom:none">
+<div class="wrap">
+<h2 data-i18n="t145">Contact</h2>
+<p class="sub" data-i18n="t146">To book an appointment, use the contact details listed on Prof. Billan's official website.</p>
+<div class="contact-grid">
+<div class="area"><h3 data-i18n="t147">Clinic</h3><p data-i18n="t148">Joseph Fishman Oncology Center<br/>Rambam Health Care Campus<br/>8 HaAliya HaShniya St., Haifa, Israel</p></div>
+<div class="area"><h3 data-i18n="t149">Appointments</h3><div class="copyrow"><span class="en">054-496-1538</span><button class="copy" data-copy="054-496-1538" type="button">Copy</button></div>
+<div class="copyrow"><span class="en">saaalm@yahoo.com</span><button class="copy" data-copy="saaalm@yahoo.com" type="button">Copy</button></div>
+<p data-i18n="t154" style="margin-top:10px"><a href="https://salembillan.co.il/" rel="noopener" target="_blank">salembillan.co.il</a> (official site, Hebrew)</p></div>
+<div class="area"><h3 data-i18n="t155">Research profiles</h3><p><a href="https://scholar.google.com/citations?user=FD4G9hUAAAAJ" rel="noopener" target="_blank">Google Scholar</a><br/><a href="https://www.researchgate.net/profile/Salem-Billan" rel="noopener" target="_blank">ResearchGate</a><br/><a href="https://x.com/BillanSalem" rel="noopener" target="_blank">X (@BillanSalem)</a></p></div>
+</div>
+</div>
+</section>
 </main>
-
 <footer>
-  <div class="wrap">
-    <span>Unofficial profile compiled from public sources, <span id="yr"></span>. Not affiliated with or endorsed by Rambam Health Care Campus. Photos: <a href="https://salembillan.co.il/" target="_blank" rel="noopener">salembillan.co.il</a>.</span>
-    <span>For information only. Not medical advice.</span>
-  </div>
+<div class="wrap">
+<span data-i18n="t159">Unofficial profile compiled from public sources, <span id="yr"></span>. Not affiliated with or endorsed by Rambam Health Care Campus. Photos: <a href="https://salembillan.co.il/" rel="noopener" target="_blank">salembillan.co.il</a>.</span>
+<span data-i18n="t160">For information only. Not medical advice.</span>
+</div>
 </footer>
-
 <script>
 const PUBS = [
   {y:2025, t:"From clinic to couch: a pilot study of home-use photobiomodulation for radiation-induced oral mucositis and dermatitis", a:"Salman S, Abdalla-Aslan R, Awawdi A, Tarabeih R, … Billan S", j:"Supportive Care in Cancer", topic:"Supportive care", url:"https://doi.org/10.1007/s00520-025-10037-3"},
@@ -422,16 +417,36 @@ const PUBS = [
   ,{y:2024, t:"Home-use photobiomodulation for radiation-induced toxicity (conference abstract 3128)", a:"Salman S, … Billan S", j:"Conference abstract", topic:"Supportive care", url:"https://www.researchgate.net/profile/Salem-Billan"}
 ];
 
+const I18N = {"he": {"t0": "פרופ' סאלם בלאן", "t1": "אודות", "t2": "תחומי מומחיות", "t3": "מאמרים מרכזיים", "t4": "בתקשורת", "t5": "פרסומים", "t6": "יצירת קשר", "t7": "תצוגה", "t8": "אונקולוגיה קרינתית · הקריה הרפואית רמב״ם", "t9": "פרופ' סאלם בלאן", "t10": "באנגלית: <bdi>Prof. Salem (Salim) Billan</bdi>", "t11": "מומחה לאונקולוגיה קלינית ולרדיותרפיה. מנהל את מכון הקרינה ואת היחידה לגידולי ראש-צוואר בקריה הרפואית רמב״ם בחיפה. עבודתו הקלינית והמחקרית עוסקת בגידולי ראש-צוואר, בסרטן האף-לוע, בסרטן החלחולת, בהקרנות לסרטן הערמונית ובטיפול בסרטן בעידן האימונותרפיה.", "t12": "למאמרים המרכזיים", "t13": "כל הפרסומים", "t14": "תפקיד", "t15": "מנהל מכון הקרינה · מנהל היחידה לגידולי ראש-צוואר", "t16": "מוסד", "t17": "המרכז האונקולוגי ע״ש יוסף פישמן, הקריה הרפואית רמב״ם, חיפה", "t18": "סגל אקדמי", "t19": "פרופסור חבר קליני, הפקולטה לרפואה ע״ש רפפורט, הטכניון", "t20": "תפקידים ארציים", "t21": "יו״ר החוג הישראלי לגידולי ראש-צוואר", "t22": "השכלה", "t23": "לימודי רפואה בהצטיינות, אוניברסיטת טורינו · התמחות-על, בית החולים Princess Margaret, טורונטו", "t25": "כותב ראשון, 2020", "t27": "ציטוטים של הסקירה ב-Lancet Oncology משנת 2020", "t29": "מאמרים ותקצירים המופיעים באתר", "t31": "שנים של מחקר שפורסם", "t32": "אודות", "t33": "פרופ' סאלם בלאן הוא מומחה לאונקולוגיה קלינית ולרדיותרפיה. הוא מנהל את מכון הקרינה בקריה הרפואית רמב״ם, המרכז הרפואי הגדול בצפון הארץ, ועומד בראש היחידה לגידולי ראש-צוואר. הוא פרופסור חבר קליני בפקולטה לרפואה ע״ש רפפורט בטכניון.", "t34": "את לימודי הרפואה השלים בהצטיינות באוניברסיטת טורינו שבאיטליה, ואת ההתמחות באונקולוגיה עשה ברמב״ם. לאחר מכן השלים התמחות-על בגידולי ראש-צוואר בבית החולים Princess Margaret בטורונטו. בעבר ניהל את מכון הקרינה בבית החולים אוגוסטה ויקטוריה בירושלים. כמו כן הוא יועץ אונקולוגי לבית החולים המשפחה הקדושה בנצרת ומנהל את האונקולוגיה בבית החולים האיטלקי בחיפה.", "t35": "ברמה הארצית הוא מכהן כיו״ר החוג הישראלי לגידולי ראש-צוואר ואחראי על בחינת ההתמחות הארצית ברדיותרפיה. הוא חבר בוועדת משרד הבריאות לניסויים קליניים ובמועצה הלאומית לאונקולוגיה. הוא חוקר ראשי במחקרים קליניים רבים, ובהם מחקרים בינלאומיים רב-מרכזיים באימונותרפיה, במעכבי מולקולות קטנות ובטיפולים ביולוגיים. הוא חבר בקבוצת הקרינה של EORTC, ב-AROME, ב-ISCORT, ב-ASTRO וב-ESTRO, וזכה מספר פעמים בפרסי הצטיינות בהוראה מטעם הטכניון.", "t36": "הוא עובד בשיתוף פעולה בין-תחומי, בעיקר עם צוות כירורגיית ראש-צוואר בראשות פרופ' זיו גיל. יחד פרסמו מאמרים על ניתוח, טיפול סיסטמי והקרנות בגידולים מורכבים. הוא גם היה שותף להובלת תוכנית ההכשרה המשותפת של רמב״ם ובית החולים אוגוסטה ויקטוריה במזרח ירושלים בתחום הטיפול בסרטן. ב-2019 פרסם כתב העת The Lancet Oncology מאמר על התוכנית.", "t37": "המחקר שלו קליני ומעשי. הוא עוסק בסדר ובשילוב של טיפולים, בתופעות לוואי ובמניעתן, בתוצאות הטיפול בקרב מטופלים בצפון הארץ, ובטיפול תומך במהלך הקרנות.", "t38": "בחדר טיפולים במכון הקרינה ברמב״ם", "t39": "ציוני דרך", "t41": "תקצירים בכנס ASCO ככותב ראשון, על הקרנות קונפורמיות תלת-ממדיות וכימותרפיה אינדוקטיבית בגידולי ראש-צוואר, מרמב״ם", "t43": "כותב ראשון: מחקר על רעילות כימותרפיה אינדוקטיבית במשלב TPF (IMAJ)", "t45": "סקירה על הקרנות חיצוניות בסרטן בלוטת התריס, שנכתבה בבית החולים Princess Margaret בטורונטו", "t47": "מאמר ב-Lancet Oncology על השותפות של רמב״ם ואוגוסטה ויקטוריה בטיפול בסרטן", "t49": "כותב ראשון: <bdi>\"Treatment after progression in the era of immunotherapy\"</bdi>, <i>The Lancet Oncology</i>", "t50": "בעבר", "t51": "מנהל מכון הקרינה בבית החולים אוגוסטה ויקטוריה, ירושלים", "t53": "כותב בכיר במחקרים על סרטן החלחולת, סרטן האף-לוע, סרטן הערמונית וטיפול תומך", "t54": "במשרדו ברמב״ם", "t55": "תחומי מומחיות קליניים ומחקריים", "t56": "אלה הנושאים המרכזיים בעבודתו המדעית.", "t57": "גידולי ראש-צוואר", "t58": "כימו-רדיותרפיה, כימותרפיה אינדוקטיבית, טיפול נוגד EGFR, איכות חיים וסרטן משני שנגרם מהקרנות קודמות.", "t59": "סרטן האף-לוע", "t60": "מחלה חיובית ל-HPV, גורמי סיכון לחזרת המחלה וניתוחי הצלה בגידולים חוזרים.", "t61": "עידן האימונותרפיה", "t62": "כיצד לטפל במטופלים שמחלתם מתקדמת למרות טיפול במעכבי נקודות בקרה חיסוניות.", "t63": "סרטן החלחולת", "t64": "טיפול טרום-ניתוחי מלא (TNT), גישת ״המתנה ומעקב״ וסמנים בדם שעשויים לנבא תגובה לכימו-רדיותרפיה.", "t65": "הקרנות לסרטן הערמונית", "t66": "מרווחים רקטליים (ספייסרים) בברכיתרפיה ובהקרנות חיצוניות, להגנה על החלחולת.", "t67": "טיפול תומך", "t68": "פוטוביומודולציה לדלקת רירית ולדלקת עור הנגרמות מקרינה, ותזונה בזמן הקרנות.", "t69": "מאמרים מרכזיים בסקירה", "t70": "סקירות קצרות של מאמריו הבולטים בכתבי עת בינלאומיים מובילים. כל סקירה מתארת במה עוסק המאמר, מה נמצא ומדוע זה חשוב. כותרות המאמרים מובאות בשפת המקור.", "t71": "כותב ראשון", "t72": "אימונותרפיה", "t74": "שאלה", "t75": "מעכבי נקודות בקרה הם כיום טיפול מקובל בסוגי סרטן רבים, אך אצל מטופלים רבים המחלה ממשיכה להתקדם. מה הצעד הבא, והאם אימונותרפיה קודמת משנה את פעולתם של כימותרפיה, טיפול ממוקד או הקרנות בהמשך?", "t76": "תרומה", "t77": "הסקירה מרכזת את הידע על טיפול לאחר התקדמות מחלה תחת אימונותרפיה. היא מציגה את האפשרויות, דנה בשאלה אם אימונותרפיה יכולה להגביר את רגישות הגידול לטיפולים הבאים, ומבחינה בין התקדמות אמיתית לבין התקדמות מדומה (פסאודו-פרוגרסיה).", "t78": "חשיבות", "t79": "זהו המאמר המצוטט ביותר שלו, עם יותר מ-180 ציטוטים ב-Google Scholar. מחקרים בסרטן ריאה, במלנומה ובטיפול TIL מצטטים אותו לעיתים קרובות כמסגרת לטיפול לאחר אימונותרפיה.", "t80": "סרטן החלחולת", "t82": "שאלה", "t83": "הטיפול בסרטן חלחולת מתקדם מקומית כבר אינו מסתכם בכימו-רדיותרפיה ואחריה ניתוח. היכן עומד התחום כיום?", "t84": "תרומה", "t85": "הסקירה עוסקת בהקרנות בקורס קצר ובקורס ארוך, בטיפול טרום-ניתוחי מלא, בשימור האיבר (״המתנה ומעקב״) ובמחקרים שעומדים מאחורי כל גישה.", "t86": "חשיבות", "t87": "זהו מדריך מעשי לצוותים רב-תחומיים שבוחרים בין רצפי טיפול. בהמשך פרסם צוות רמב״ם ב-2023 מחקר על סמנים לימפוציטריים שעשויים לנבא תגובה לטיפול.", "t88": "כותב בכיר", "t89": "אף-לוע", "t91": "שאלה", "t92": "HPV ידוע כגורם לסרטן הלוע הפומי. האם סרטן אף-לוע חיובי ל-HPV הוא מחלה שונה, עם פרוגנוזה שונה?", "t93": "תרומה", "t94": "מחקר רטרוספקטיבי של 87 מטופלים עם סרטן אף-לוע שטופלו ברמב״ם בין 2005 ל-2018, המשווה בין המטופלים לפי מצב ה-HPV.", "t95": "חשיבות", "t96": "המחקר מוסיף נתונים מאוכלוסייה מעורבת במזרח התיכון לספרות מצומצמת. בהמשך פורסם מחקר רחב יותר של 181 מטופלים ברמב״ם, שבחן מה מנבא חזרת מחלה.", "t97": "כותב ראשון", "t98": "ראש-צוואר", "t100": "שאלה", "t101": "עד כמה רעילה כימותרפיה אינדוקטיבית במשלב TPF בגידולי ראש-צוואר בשלבים III–IV, בעבודה השגרתית ומחוץ לניסויים קליניים?", "t102": "ממצאים", "t103": "53 מטופלים שטופלו בין 2007 ל-2010. ל-45% היה לפחות סיבוך אחד בדרגה 3–4, כ-21% נזקקו להפחתת מינון, ומטופל אחד נפטר בשלב האינדוקציה. מתן מניעתי של G-CSF הפחית את שיעור הנויטרופניה.", "t104": "חשיבות", "t105": "המחקר נותן המלצה ברורה מהשטח: לתת G-CSF מניעתי באופן שגרתי עם TPF. בטיחות המטופל היא נושא שחוזר לאורך עבודתו בהמשך.", "t106": "כותב בכיר", "t107": "טיפול תומך", "t109": "שאלה", "t110": "פוטוביומודולציה יכולה להפחית דלקת רירית ודלקת עור מקרינה, אבל הצורך להגיע למרפאה מדי יום מגביל את השימוש בה. האם מטופלים יכולים להשתמש בה בבטחה בבית?", "t111": "תרומה", "t112": "מחקר חלוץ במרכז האונקולוגי ע״ש פישמן שבחן מכשירים לשימוש ביתי במהלך הקרנות: האם הגישה ישימה ומהן התוצאות הראשונות.", "t113": "חשיבות", "t114": "המחקר מוציא את הטיפול התומך מהמרפאה אל בית המטופל, וכך עשוי להנגיש טיפול מוכח למטופלים רבים הרבה יותר.", "t115": "בתקשורת", "t116": "ראיונות בטלוויזיה וכתבות שבהם פרופ' בלאן מסביר לציבור את החידושים בטיפול בסרטן.", "t117": "מאי 2025 · Medical Media Digital", "t118": "אורח בתוכנית ״4 עיניים״", "t119": "ראיון מעמיק על ההתקדמות העדכנית באונקולוגיה.", "t120": "לצפייה בראיון ←", "t121": "ראיון בטלוויזיה", "t122": "טיפולים בקרינה לגידולים סרטניים", "t123": "הסבר על האופן שבו מתכננים ומבצעים הקרנות מודרניות במרכז האונקולוגי ברמב״ם.", "t124": "לצפייה ביוטיוב ←", "t125": "חודש המודעות לסרטן ראש-צוואר", "t126": "עם פרופ' רפי קרסו בתוכנית ״חיים בריא״", "t127": "על סימנים מוקדמים, אבחון וטיפול בסרטן ראש-צוואר.", "t128": "לצפייה ביוטיוב ←", "t129": "2025 · וואלה בריאות", "t130": "מה הסיבה לעלייה של יותר מ-200% בסרטן הלוע הקשור ל-HPV?", "t131": "על HPV כגורם מוביל לסרטן בבסיס הלשון ובשקדים, ועל טיפולים חדשים שמפחיתים את הסיכון לחזרת המחלה.", "t132": "לקריאה ולצפייה ←", "t133": "גם בסרטן נדיר: המידע החשוב שבדיקות מתקדמות יכולות לגלות", "t134": "ynet · על בדיקות מולקולריות בגידולי בלוטות הרוק", "t135": "טכנולוגיה מהפכנית, כמו נשק גרעיני, אבל למטרות ריפוי", "t136": "הארץ · פברואר 2025 · קרינה מדויקת שמקצרת עשרות טיפולים לחמישה בלבד", "t137": "העתיד כבר כאן: זו הבדיקה שתשים סוף למחלת הסרטן?", "t138": "וואלה בריאות · על בדיקה חדשה שמסייעת לרופאים להתאים טיפול אישי", "t139": "האיום הבא: זינוק בשכיחות של חולים בסרטן השקד", "t140": "ynet · נגיף HPV והעלייה בסרטן הלוע בקרב לא-מעשנים", "t141": "פרסומים נבחרים", "t142": "מאמרים שעברו ביקורת עמיתים ותקצירים מכנסים. אפשר לחפש לפי מילת מפתח או לסנן לפי נושא. הכותרות מובאות בשפת המקור.", "t143": "לא נמצאו פרסומים שמתאימים לחיפוש.", "t144": "הרשימה נאספה ממקורות ביבליוגרפיים פומביים וייתכן שאינה מלאה. לרשימה המלאה חפשו ב-PubMed את <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=Billan+S%5BAuthor%5D\" target=\"_blank\" rel=\"noopener\"><bdi>Billan S[Author]</bdi></a> או היכנסו ל<a href=\"https://scholar.google.com/citations?user=FD4G9hUAAAAJ\" target=\"_blank\" rel=\"noopener\">פרופיל ב-Google Scholar</a>.", "t145": "יצירת קשר", "t146": "לקביעת תור יש להשתמש בפרטי הקשר שמופיעים באתר הרשמי של פרופ' בלאן.", "t147": "מרפאה", "t148": "המרכז האונקולוגי ע״ש יוסף פישמן<br>הקריה הרפואית רמב״ם<br>רחוב העלייה השנייה 8, חיפה", "t149": "קביעת תור", "t154": "<a href=\"https://salembillan.co.il/\" target=\"_blank\" rel=\"noopener\">salembillan.co.il</a> (האתר הרשמי)", "t155": "פרופילים מחקריים", "t159": "פרופיל לא רשמי שנאסף ממקורות פומביים, <span id=\"yr\"></span>. האתר אינו קשור לקריה הרפואית רמב״ם ואינו מטעמה. תמונות: <a href=\"https://salembillan.co.il/\" target=\"_blank\" rel=\"noopener\">salembillan.co.il</a>.", "t160": "למידע בלבד. אינו מהווה ייעוץ רפואי."}, "ar": {"t0": "البروفيسور سالم بلان", "t1": "نبذة", "t2": "مجالات الخبرة", "t3": "أبحاث رئيسية", "t4": "في الإعلام", "t5": "المنشورات", "t6": "تواصل", "t7": "المظهر", "t8": "علاج الأورام بالأشعة · مركز رمبام الطبي", "t9": "البروفيسور سالم بلان", "t10": "بالإنجليزية: <bdi>Prof. Salem (Salim) Billan</bdi>", "t11": "اختصاصي في علم الأورام السريري والعلاج الإشعاعي. يدير معهد العلاج الإشعاعي ووحدة أورام الرأس والعنق في مركز رمبام الطبي في حيفا. يتناول عمله السريري والبحثي أورام الرأس والعنق، وسرطان البلعوم الأنفي، وسرطان المستقيم، والعلاج الإشعاعي لسرطان البروستاتا، وعلاج السرطان في عصر العلاج المناعي.", "t12": "أبرز أبحاثه", "t13": "جميع المنشورات", "t14": "المنصب", "t15": "مدير معهد العلاج الإشعاعي · رئيس وحدة أورام الرأس والعنق", "t16": "المؤسسة", "t17": "مركز يوسف فيشمان للأورام، مركز رمبام الطبي، حيفا", "t18": "المنصب الأكاديمي", "t19": "أستاذ مشارك سريري، كلية رابابورت للطب، التخنيون", "t20": "مناصب قيادية", "t21": "رئيس الجمعية الإسرائيلية لأورام الرأس والعنق", "t22": "التأهيل", "t23": "دراسة الطب بامتياز، جامعة تورينو · زمالة تخصصية، مستشفى الأميرة مارغريت، تورونتو", "t25": "المؤلف الأول، 2020", "t27": "اقتباس لمراجعة Lancet Oncology لعام 2020", "t29": "بحثاً وملخصاً مدرجة في الموقع", "t31": "سنوات من الأبحاث المنشورة", "t32": "نبذة عنه", "t33": "البروفيسور سالم بلان اختصاصي في علم الأورام السريري والعلاج الإشعاعي. يدير معهد العلاج الإشعاعي في مركز رمبام الطبي، أكبر مركز طبي في شمال البلاد، ويرأس وحدة أورام الرأس والعنق فيه. وهو أستاذ مشارك سريري في كلية رابابورت للطب في التخنيون.", "t34": "أنهى دراسة الطب بامتياز في جامعة تورينو في إيطاليا، وتخصص في علم الأورام في رمبام. ثم أكمل زمالة تخصصية في أورام الرأس والعنق في مستشفى الأميرة مارغريت في تورونتو. شغل سابقاً منصب مدير معهد العلاج الإشعاعي في مستشفى المطلع (أوغستا فكتوريا) في القدس. كما يعمل مستشاراً في علم الأورام لمستشفى العائلة المقدسة في الناصرة، ويدير قسم الأورام في المستشفى الإيطالي في حيفا.", "t35": "على المستوى الوطني، يرأس الجمعية الإسرائيلية لأورام الرأس والعنق ويشرف على امتحان التخصص الوطني في العلاج الإشعاعي. وهو عضو في لجنة وزارة الصحة للتجارب السريرية وفي المجلس الوطني للأورام. وهو باحث رئيسي في العديد من التجارب السريرية، منها دراسات دولية متعددة المراكز في العلاج المناعي ومثبطات الجزيئات الصغيرة والعلاجات البيولوجية. وهو عضو في مجموعة العلاج الإشعاعي في EORTC وفي AROME وISCORT وASTRO وESTRO، وحصل عدة مرات على جوائز التميّز في التدريس من التخنيون.", "t36": "يعمل بالتعاون بين التخصصات، وخصوصاً مع فريق جراحة الرأس والعنق برئاسة البروفيسور زيف غيل. وقد نشرا معاً أبحاثاً عن الجراحة والعلاج الدوائي والعلاج الإشعاعي للأورام المعقدة. كما شارك في إدارة برنامج التدريب المشترك في علاج السرطان بين رمبام ومستشفى المطلع (أوغستا فكتوريا) في القدس الشرقية، وقد نشرت مجلة The Lancet Oncology مقالاً عن هذا البرنامج عام 2019.", "t37": "أبحاثه سريرية وتطبيقية. تتناول ترتيب العلاجات والجمع بينها، والآثار الجانبية وطرق الوقاية منها، ونتائج العلاج لدى المرضى في شمال البلاد، والرعاية الداعمة خلال العلاج الإشعاعي.", "t38": "في إحدى غرف العلاج في معهد العلاج الإشعاعي في رمبام", "t39": "محطات بارزة", "t41": "ملخصات في مؤتمر ASCO كمؤلف أول، حول العلاج الإشعاعي ثلاثي الأبعاد والعلاج الكيميائي التمهيدي لأورام الرأس والعنق، من رمبام", "t43": "المؤلف الأول: دراسة عن سمّية العلاج الكيميائي التمهيدي بنظام TPF (IMAJ)", "t45": "مراجعة عن العلاج الإشعاعي الخارجي لسرطان الغدة الدرقية، كُتبت في مستشفى الأميرة مارغريت في تورونتو", "t47": "مقال في Lancet Oncology عن الشراكة بين رمبام والمطلع في علاج السرطان", "t49": "المؤلف الأول: <bdi>\"Treatment after progression in the era of immunotherapy\"</bdi>، <i>The Lancet Oncology</i>", "t50": "سابقاً", "t51": "مدير معهد العلاج الإشعاعي في مستشفى المطلع (أوغستا فكتوريا)، القدس", "t53": "المؤلف الرئيسي في دراسات عن سرطان المستقيم والبلعوم الأنفي والبروستاتا والرعاية الداعمة", "t54": "في مكتبه في رمبام", "t55": "مجالات الخبرة السريرية والبحثية", "t56": "هذه هي المحاور الرئيسية في أبحاثه المنشورة.", "t57": "أورام الرأس والعنق", "t58": "العلاج الكيميائي الإشعاعي، والعلاج الكيميائي التمهيدي، والعلاج المضاد لـ EGFR، وجودة الحياة، والأورام الثانوية الناتجة عن علاج إشعاعي سابق.", "t59": "سرطان البلعوم الأنفي", "t60": "المرض الإيجابي لفيروس HPV، وعوامل خطر عودة المرض، والجراحة الإنقاذية للأورام المتكررة.", "t61": "عصر العلاج المناعي", "t62": "كيفية علاج المرضى الذين يتقدم مرضهم رغم العلاج بمثبطات نقاط التفتيش المناعية.", "t63": "سرطان المستقيم", "t64": "العلاج التمهيدي الكامل (TNT)، ونهج المراقبة والانتظار، ومؤشرات في الدم قد تتنبأ بالاستجابة للعلاج الكيميائي الإشعاعي.", "t65": "العلاج الإشعاعي للبروستاتا", "t66": "فواصل المستقيم في العلاج الإشعاعي الموضعي والخارجي لحماية المستقيم.", "t67": "الرعاية الداعمة", "t68": "التعديل الحيوي الضوئي لالتهاب الأغشية المخاطية والتهاب الجلد الناتجين عن الإشعاع، والتغذية خلال العلاج الإشعاعي.", "t69": "قراءة في أبرز أبحاثه", "t70": "مراجعات قصيرة لأبرز أبحاثه في مجلات دولية رائدة. تشرح كل مراجعة موضوع البحث ونتائجه وأهميته. عناوين الأبحاث مذكورة بلغتها الأصلية.", "t71": "المؤلف الأول", "t72": "العلاج المناعي", "t74": "السؤال", "t75": "أصبحت مثبطات نقاط التفتيش علاجاً معتمداً في كثير من أنواع السرطان، لكن المرض يواصل التقدم لدى كثير من المرضى. فما الخطوة التالية؟ وهل يغيّر العلاج المناعي السابق طريقة عمل العلاج الكيميائي أو الموجّه أو الإشعاعي لاحقاً؟", "t76": "المساهمة", "t77": "تجمع المراجعة الأدلة حول العلاج بعد تقدم المرض خلال العلاج المناعي. وتعرض الخيارات المتاحة، وتناقش ما إذا كان العلاج المناعي يزيد حساسية الورم للعلاجات اللاحقة، وتميّز بين التقدم الحقيقي والتقدم الكاذب.", "t78": "الأهمية", "t79": "هو أكثر أبحاثه اقتباساً، بأكثر من 180 اقتباساً في Google Scholar. وتستشهد به كثيراً دراسات في سرطان الرئة والميلانوما وعلاج TIL كإطار للعلاج بعد العلاج المناعي.", "t80": "سرطان المستقيم", "t82": "السؤال", "t83": "لم يعد علاج سرطان المستقيم المتقدم موضعياً مقتصراً على العلاج الكيميائي الإشعاعي ثم الجراحة. فأين يقف هذا المجال اليوم؟", "t84": "المساهمة", "t85": "تتناول المراجعة العلاج الإشعاعي القصير والطويل، والعلاج التمهيدي الكامل، والحفاظ على العضو (المراقبة والانتظار)، والتجارب التي تستند إليها كل مقاربة.", "t86": "الأهمية", "t87": "إنها دليل عملي للفرق متعددة التخصصات عند المفاضلة بين تسلسلات العلاج. وتلتها دراسة لفريق رمبام عام 2023 عن مؤشرات لمفاوية قد تتنبأ بالاستجابة للعلاج.", "t88": "المؤلف الرئيسي", "t89": "البلعوم الأنفي", "t91": "السؤال", "t92": "من المعروف أن فيروس HPV يسبب سرطان البلعوم الفموي. فهل سرطان البلعوم الأنفي الإيجابي لـ HPV مرض مختلف بتوقعات مختلفة؟", "t93": "المساهمة", "t94": "دراسة استعادية لـ 87 مريضاً بسرطان البلعوم الأنفي عولجوا في رمبام بين عامي 2005 و2018، تقارن بين المرضى بحسب حالة HPV.", "t95": "الأهمية", "t96": "تضيف الدراسة بيانات من مجتمع متنوع في الشرق الأوسط إلى أدبيات محدودة. وتلتها دراسة أوسع في رمبام شملت 181 مريضاً وبحثت في عوامل التنبؤ بعودة المرض.", "t97": "المؤلف الأول", "t98": "الرأس والعنق", "t100": "السؤال", "t101": "ما مدى سمّية العلاج الكيميائي التمهيدي بنظام TPF لأورام الرأس والعنق في المرحلتين III–IV في الممارسة اليومية، خارج التجارب السريرية؟", "t102": "النتائج", "t103": "53 مريضاً عولجوا بين عامي 2007 و2010. أصيب 45% منهم بمضاعفة واحدة على الأقل من الدرجة 3–4، واحتاج نحو 21% إلى خفض الجرعة، وتوفي مريض واحد خلال المرحلة التمهيدية. وقلّل إعطاء G-CSF الوقائي من نسبة قلة العدلات.", "t104": "الأهمية", "t105": "تقدم الدراسة توصية واضحة من الواقع العملي: إعطاء G-CSF الوقائي بشكل روتيني مع TPF. وسلامة المريض محور يتكرر في أعماله اللاحقة.", "t106": "المؤلف الرئيسي", "t107": "الرعاية الداعمة", "t109": "السؤال", "t110": "يمكن للتعديل الحيوي الضوئي أن يخفف التهاب الأغشية المخاطية والتهاب الجلد الإشعاعي، لكن الحاجة إلى زيارة العيادة يومياً تحدّ من استخدامه. فهل يمكن للمرضى استخدامه بأمان في المنزل؟", "t111": "المساهمة", "t112": "دراسة تجريبية في مركز فيشمان للأورام لأجهزة منزلية تُستخدم خلال العلاج الإشعاعي، لفحص جدوى هذا النهج ونتائجه الأولية.", "t113": "الأهمية", "t114": "تنقل الدراسة الرعاية الداعمة من العيادة إلى منزل المريض، ما قد يتيح علاجاً مثبتاً لعدد أكبر بكثير من المرضى.", "t115": "في الإعلام", "t116": "مقابلات تلفزيونية وتقارير صحفية يشرح فيها البروفيسور بلان للجمهور المستجدات في علاج السرطان.", "t117": "أيار 2025 · Medical Media Digital", "t118": "ضيف برنامج «4 عيون»", "t119": "مقابلة مطوّلة عن أحدث التطورات في علم الأورام.", "t120": "شاهد المقابلة ←", "t121": "مقابلة تلفزيونية", "t122": "العلاج الإشعاعي للأورام السرطانية", "t123": "يشرح كيف يُخطَّط العلاج الإشعاعي الحديث ويُنفَّذ في مركز الأورام في رمبام.", "t124": "شاهد على يوتيوب ←", "t125": "شهر التوعية بسرطان الرأس والعنق", "t126": "مع البروفيسور رافي كاراسو في برنامج «حاييم باري»", "t127": "عن العلامات المبكرة لسرطان الرأس والعنق وتشخيصه وعلاجه.", "t128": "شاهد على يوتيوب ←", "t129": "2025 · Walla Health", "t130": "لماذا ارتفعت حالات سرطان البلعوم المرتبطة بفيروس HPV بأكثر من 200%؟", "t131": "عن فيروس HPV كسبب رئيسي لسرطان قاعدة اللسان واللوزتين، وعن علاجات جديدة تقلل خطر عودة المرض.", "t132": "اقرأ وشاهد (بالعبرية) ←", "t133": "حتى في السرطان النادر: ما الذي يمكن أن تكشفه الفحوص المتقدمة", "t134": "Ynet · عن الفحوص الجزيئية لأورام الغدد اللعابية (بالعبرية)", "t135": "تقنية ثورية في خدمة العلاج", "t136": "هآرتس · شباط 2025 · إشعاع عالي الدقة يختصر عشرات الجلسات إلى خمس فقط (بالعبرية)", "t137": "المستقبل هنا: الطب الشخصي في علاج السرطان", "t138": "Walla Health · عن فحص جديد يساعد الأطباء على ملاءمة العلاج لكل مريض (بالعبرية)", "t139": "التهديد القادم: ارتفاع حاد في سرطان اللوزتين", "t140": "Ynet · فيروس HPV وارتفاع سرطان البلعوم لدى غير المدخنين (بالعبرية)", "t141": "منشورات مختارة", "t142": "أبحاث محكّمة وملخصات مؤتمرات. يمكنك البحث بكلمة مفتاحية أو التصفية حسب الموضوع. العناوين مذكورة بلغتها الأصلية.", "t143": "لا توجد منشورات تطابق هذا البحث.", "t144": "جُمعت هذه القائمة من مصادر ببليوغرافية عامة وقد لا تكون كاملة. للاطلاع على القائمة الكاملة ابحث في PubMed عن <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=Billan+S%5BAuthor%5D\" target=\"_blank\" rel=\"noopener\"><bdi>Billan S[Author]</bdi></a> أو زُر <a href=\"https://scholar.google.com/citations?user=FD4G9hUAAAAJ\" target=\"_blank\" rel=\"noopener\">ملفه في Google Scholar</a>.", "t145": "تواصل معنا", "t146": "لحجز موعد، استخدم بيانات الاتصال المنشورة في الموقع الرسمي للبروفيسور بلان.", "t147": "العيادة", "t148": "مركز يوسف فيشمان للأورام<br>مركز رمبام الطبي<br>شارع هعلياه هشنياه 8، حيفا", "t149": "حجز موعد", "t154": "<a href=\"https://salembillan.co.il/\" target=\"_blank\" rel=\"noopener\">salembillan.co.il</a> (الموقع الرسمي، بالعبرية)", "t155": "الملفات البحثية", "t159": "ملف تعريفي غير رسمي جُمع من مصادر عامة، <span id=\"yr\"></span>. الموقع غير تابع لمركز رمبام الطبي ولا يمثّله. الصور: <a href=\"https://salembillan.co.il/\" target=\"_blank\" rel=\"noopener\">salembillan.co.il</a>.", "t160": "للمعلومات فقط، وليس استشارة طبية."}};
+const STR = {
+  en:{copy:"Copy",copied:"Copied",selected:"Selected",search:"Search title, journal or co-author…",searchLabel:"Search publications",view:"View source →",all:"All",title:"Prof. Salem Billan"},
+  he:{copy:"העתק",copied:"הועתק",selected:"סומן",search:"חיפוש לפי כותרת, כתב עת או מחבר…",searchLabel:"חיפוש פרסומים",view:"למקור ←",all:"הכול",title:"פרופ' סאלם בלאן"},
+  ar:{copy:"نسخ",copied:"تم النسخ",selected:"تم التحديد",search:"ابحث بالعنوان أو المجلة أو المؤلف…",searchLabel:"البحث في المنشورات",view:"المصدر ←",all:"الكل",title:"البروفيسور سالم بلان"}
+};
+const TOPIC = {
+  he:{"Supportive care":"טיפול תומך","Prostate":"ערמונית","Head & neck":"ראש-צוואר","Rectal":"חלחולת","Immunotherapy":"אימונותרפיה","Global oncology":"אונקולוגיה גלובלית"},
+  ar:{"Supportive care":"الرعاية الداعمة","Prostate":"البروستاتا","Head & neck":"الرأس والعنق","Rectal":"المستقيم","Immunotherapy":"العلاج المناعي","Global oncology":"علم الأورام العالمي"}
+};
+const NOTE = {
+  he:{"181 patients treated with radiotherapy, 2005–2022.":"181 מטופלים שטופלו בהקרנות, 2005–2022.","Eight patients. Median time from earlier radiotherapy to the new cancer was 17.7 years.":"שמונה מטופלים. הזמן החציוני מההקרנה הקודמת ועד הסרטן החדש היה 17.7 שנים.","Describes a joint Israeli–Palestinian program to train oncology staff.":"מתאר תוכנית ישראלית-פלסטינית משותפת להכשרת צוותי אונקולוגיה."},
+  ar:{"181 patients treated with radiotherapy, 2005–2022.":"181 مريضاً عولجوا بالإشعاع، 2005–2022.","Eight patients. Median time from earlier radiotherapy to the new cancer was 17.7 years.":"ثمانية مرضى. بلغ الوسيط الزمني بين العلاج الإشعاعي السابق والسرطان الجديد 17.7 سنة.","Describes a joint Israeli–Palestinian program to train oncology staff.":"يصف برنامجاً إسرائيلياً فلسطينياً مشتركاً لتدريب الطواقم في علم الأورام."}
+};
+let lang = "en";
+const tx = k => (STR[lang]||STR.en)[k];
+const topicLabel = t => t==="All" ? tx("all") : ((TOPIC[lang]||{})[t] || t);
 const topics = ["All", ...new Set(PUBS.map(p=>p.topic))];
 let active = "All";
 const chipsEl = document.getElementById("chips");
-topics.forEach(t=>{
-  const b=document.createElement("button");
-  b.className="chip"; b.type="button"; b.textContent=t;
-  b.setAttribute("aria-pressed", t===active);
-  b.onclick=()=>{active=t; chipsEl.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed", c.textContent===t)); render();};
-  chipsEl.appendChild(b);
-});
+function buildChips(){
+  chipsEl.innerHTML="";
+  topics.forEach(t=>{
+    const b=document.createElement("button");
+    b.className="chip"; b.type="button"; b.dataset.t=t; b.textContent=topicLabel(t);
+    b.setAttribute("aria-pressed", t===active);
+    b.onclick=()=>{active=t; chipsEl.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed", c.dataset.t===t)); render();};
+    chipsEl.appendChild(b);
+  });
+}
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function render(){
   const q=document.getElementById("q").value.trim().toLowerCase();
@@ -441,22 +456,47 @@ function render(){
     <li class="pub">
       <div class="yr">${p.y}</div>
       <div>
-        <h3>${p.star?"★ ":""}${esc(p.t)}</h3>
-        <div class="au">${esc(p.a)}</div>
-        <div class="jr"><i>${esc(p.j)}</i> · <span class="tag">${esc(p.topic)}</span></div>
-        ${p.note?`<p class="note">${esc(p.note)}</p>`:""}
-        <a href="${p.url}" target="_blank" rel="noopener">View source →</a>
+        <h3 class="en">${p.star?"★ ":""}${esc(p.t)}</h3>
+        <div class="au en">${esc(p.a)}</div>
+        <div class="jr"><i><bdi>${esc(p.j)}</bdi></i> · <span class="tag">${esc(topicLabel(p.topic))}</span></div>
+        ${p.note?`<p class="note">${esc((NOTE[lang]||{})[p.note]||p.note)}</p>`:""}
+        <a href="${p.url}" target="_blank" rel="noopener">${tx("view")}</a>
       </div>
     </li>`).join("");
   document.getElementById("empty").hidden=list.length>0;
 }
 document.getElementById("q").addEventListener("input",render);
-render();
-document.getElementById("yr").textContent=new Date().getFullYear();
+
+const EN = {};
+document.querySelectorAll("[data-i18n]").forEach(el=>{EN[el.dataset.i18n]=el.innerHTML;});
+const langSel = document.getElementById("langSel");
+function applyLang(l){
+  lang = (l==="he"||l==="ar") ? l : "en";
+  const root=document.documentElement;
+  root.lang = lang; root.dir = lang==="en" ? "ltr" : "rtl";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k=el.dataset.i18n; el.innerHTML = (lang!=="en" && I18N[lang][k]) || EN[k];
+  });
+  const q=document.getElementById("q"); q.placeholder=tx("search"); q.setAttribute("aria-label",tx("searchLabel"));
+  document.querySelectorAll(".copy").forEach(b=>b.textContent=tx("copy"));
+  document.getElementById("yr").textContent=new Date().getFullYear();
+  document.title = tx("title");
+  langSel.value = lang;
+  buildChips(); render();
+}
+langSel.addEventListener("change",()=>{applyLang(langSel.value); try{localStorage.setItem("lang",lang);}catch(e){}});
+let initial = "en";
+try{
+  const u=new URLSearchParams(location.search).get("lang");
+  const saved=localStorage.getItem("lang");
+  const nav=(navigator.language||"").slice(0,2);
+  initial = u || saved || (nav==="he"||nav==="iw" ? "he" : nav==="ar" ? "ar" : "en");
+}catch(e){}
+applyLang(initial);
 
 document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{
-  const v=b.dataset.copy, done=()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1600)};
-  const sel=()=>{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected";setTimeout(()=>b.textContent="Copy",1600)};
+  const v=b.dataset.copy, done=()=>{b.textContent=tx("copied");setTimeout(()=>b.textContent=tx("copy"),1600)};
+  const sel=()=>{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent=tx("selected");setTimeout(()=>b.textContent=tx("copy"),1600)};
   try{navigator.clipboard.writeText(v).then(done,sel)}catch(e){sel()}
 }));
 const root=document.documentElement;
