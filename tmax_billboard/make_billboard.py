@@ -257,11 +257,16 @@ def make_can(w, h):
     return img, e
 
 
-def ribbon_and_bow(can, w, e, band_y, band_h):
-    """Gold satin gift ribbon around the can plus a bow (drawn on the can)."""
+def ribbon_and_bow(can, w, e, band_y, band_h, sag=None, bow_w=None):
+    """Gold satin gift ribbon around the can plus a bow (drawn on the can).
+
+    sag: how far the band's centre dips below its ends (negative = arches up,
+    as when the can is seen from slightly below). bow_w sizes the bow.
+    """
     total_h = can.size[1]
+    sag = e * 0.7 if sag is None else sag
     xn = (np.arange(w) + 0.5) / w * 2 - 1
-    curve = (np.sqrt(np.clip(1 - xn ** 2, 0, 1)) * e * 0.7).astype(int)
+    curve = (np.sqrt(np.clip(1 - xn ** 2, 0, 1)) * sag).astype(int)
     prof = 0.35 + 0.65 * np.sqrt(np.clip(1 - xn ** 2, 0, 1))
     spec = np.exp(-((xn + 0.42) / 0.08) ** 2)
     band = np.zeros((total_h, w, 4))
@@ -273,7 +278,10 @@ def ribbon_and_bow(can, w, e, band_y, band_h):
         col = (GOLD_A * (1 - sheen[:, None]) + GOLD_B * sheen[:, None]) * prof[x] + spec[x] * 90
         band[ys, x, :3] = col
         band[ys, x, 3] = 255
+    band[..., 3] *= np.array(can.getchannel("A"), float) / 255     # stay on the can
     can.alpha_composite(Image.fromarray(np.clip(band, 0, 255).astype(np.uint8), "RGBA"))
+    can_w = w
+    w = bow_w or w
 
     # bow: two loops, two tails, a knot (supersampled then reduced)
     k = 3
@@ -330,7 +338,7 @@ def ribbon_and_bow(can, w, e, band_y, band_h):
     # drop shadow
     sh = Image.new("RGBA", bow.size, (0, 0, 0, 0))
     sh.putalpha(bow.getchannel("A").point(lambda v: int(v * 0.6)).filter(ImageFilter.GaussianBlur(w * 0.02)))
-    pos = (int(w / 2 - B / 2 - w * 0.08), int(band_y + e * 0.7 + band_h / 2 - B * 0.42))
+    pos = (int(can_w / 2 - B / 2), int(band_y + sag + band_h / 2 - B * 0.42))
     big = Image.new("RGBA", (can.size[0] + B, can.size[1] + B), (0, 0, 0, 0))
     off = B // 2
     big.alpha_composite(can, (off, off))
@@ -339,12 +347,18 @@ def ribbon_and_bow(can, w, e, band_y, band_h):
     return big.crop(big.getbbox())
 
 
-CW, CH = s(470), s(1250)
-can, e = make_can(CW, CH)
-can = ribbon_and_bow(can, CW, e, band_y=e + int(CH * 0.075), band_h=int(CH * 0.055))
-can = can.rotate(-6, resample=Image.BICUBIC, expand=True)
-can_x = int(0.585 * W - can.size[0] / 2)
-can_y = int(0.955 * H - can.size[1])
+# the real TMAX can, cut from the brand photo (see extract_can.py), upright
+can = Image.open(os.path.join(HERE, "tmax_can_cutout.png")).convert("RGBA")
+CAN_LEN = s(1330)
+can = can.resize((int(can.size[0] * CAN_LEN / can.size[1]), CAN_LEN), Image.LANCZOS)
+CW = can.size[0]
+can = ribbon_and_bow(can, CW, 0, band_y=int(CAN_LEN * 0.085), band_h=int(CAN_LEN * 0.034),
+                     sag=-CW * 0.06, bow_w=CW * 0.72)
+can = can.rotate(-33.4, resample=Image.BICUBIC, expand=True)   # back to the photo pose
+can = can.crop(can.getbbox())
+can_x = int(0.535 * W - can.size[0] * 0.35)
+can_y = int(0.875 * H - can.size[1])
+CAN_BASE_X = can_x + can.size[0] * 0.3   # where the can meets the snow
 
 # glow behind the can
 halo = Image.new("L", (W, H), 0)
@@ -362,7 +376,7 @@ ds = ImageDraw.Draw(snow)
 top = []
 for x in range(0, W + s(20), s(20)):
     y = 0.885 * H - s(28) * math.sin(x / W * 7.0) - s(18) * math.sin(x / W * 17 + 1) \
-        - s(55) * math.exp(-((x - 0.585 * W) / (0.08 * W)) ** 2)
+        - s(95) * math.exp(-((x - CAN_BASE_X) / (0.075 * W)) ** 2)
     top.append((x, y))
 ds.polygon(top + [(W, H), (0, H)], fill=255)
 snow = blur(snow, 3)
