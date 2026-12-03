@@ -117,9 +117,15 @@ section{padding:84px 0;border-bottom:1px solid var(--line)}
 
 .threads{background:var(--deep);color:#e9e2d4;border-radius:18px;padding:28px 30px;margin-bottom:34px}
 .threads h3{font-family:var(--serif);font-size:28px;margin:0 0 16px;color:#fff}
-.thread-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.thread-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
 .thread-grid b{color:var(--accent-2);font-size:17px}
-.thread-grid p{margin:6px 0 0;font-size:15px;color:#cfc6b6;line-height:1.75}
+.thread-grid p{margin:6px 0 10px;font-size:15px;color:#cfc6b6;line-height:1.8}
+.th-intro{color:#b9b0a1;font-size:15px;margin:-6px 0 20px;max-width:820px}
+.thread-grid>div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column}
+.thread-grid p{flex:1}
+.th-links{display:flex;gap:6px;flex-wrap:wrap}
+.threads .tgb,.threads .yb{background:rgba(184,137,59,.18);color:#e8cf9c;border:0}
+.threads .tgb:hover,.threads .yb:hover{background:rgba(184,137,59,.35)}
 .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
 .seg-b{border:0;background:none;font:inherit;font-size:15px;padding:8px 16px;border-radius:8px;cursor:pointer}
 .seg-b.on{background:var(--accent);color:#fff}
@@ -335,11 +341,14 @@ footer a{color:var(--accent-2)}
 
     <div class="threads">
       <h3>الخيوط المشتركة بين المواضيع</h3>
+      <p class="th-intro">استُخلصت هذه الخيوط من نصوص 761 مقالاً نُشرت في «الحوار المتمدن» بين 2011 و2026: من المواضيع التي تجتمع في المقال الواحد، ومن الكلمات والأسئلة التي تتكرر عبر السنين.</p>
       <div class="thread-grid">
-        <div><b>المحكمة بوصفها مرآة السياسة</b><p>القضاء الإسرائيلي حاضر في كل المواضيع: من قاعات المحاكم العسكرية التي يُحاكَم فيها الأسرى، إلى المحكمة العليا التي يُعوَّل عليها في الطعن بشطب القوائم العربية. يرى بولس أن المحكمة فقدت ما تبقّى من استقلاليتها، وينتقد الرهان الفلسطيني عليها.</p></div>
-        <div><b>القدس: المكان والذاكرة والكنيسة</b><p>تلتقي في القدس ثلاثة خطوط: الاحتلال اليومي (حاجز قلنديا، مشاريع «الهيكل»)، وذاكرة المدينة وقادتها (فيصل الحسيني، سوق الخواجات)، ومصير الحضور المسيحي وأملاك الكنيسة (دير حجلة، صفقة رحافيا).</p></div>
-        <div><b>الداخل في مواجهة صعود اليمين</b><p>مقالات الانتخابات والصوت العربي تتقاطع مع تحليله لصعود الفاشية والكهانية: المشاركة السياسية عنده فعلُ دفاع عن الوجود، لا مجرد خيار انتخابي.</p></div>
-        <div><b>الحرية: من الزنزانة إلى الذاكرة</b><p>تربط فكرة الحرية بين كتاباته عن الأسرى المضربين وكتاباته في الثقافة والذاكرة: درويش وتوفيق زيّاد ومانديلا والنكبة.</p></div>
+        <div><b>١. الداخل في مواجهة الفاشية</b><p>أقوى تقاطع في الأرشيف: 91 مقالاً تجمع «الداخل الفلسطيني» و«اليمين في إسرائيل». وكلمة «الفاشية» حاضرة في 191 مقالاً، تزداد من مقالين أو ثلاثة في السنة مطلع العقد الماضي إلى نحو عشرين في السنة منذ 2021. جوابه الدائم هو العمل السياسي المشترك: «القائمة المشتركة» مذكورة في 130 مقالاً منذ 2014، من «معاً أو تحت أعواد المشانق» (2015) إلى «سأصوّت للقائمة المشتركة» (2026).</p><span class="th-links"><button class="tgb" data-t="dakhel">الداخل</button><button class="tgb" data-t="yamin">اليمين والفاشية</button></span></div>
+        <div><b>٢. المحكمة: من قاعة الأسير إلى الكنيست</b><p>القضاء هو الموضوع الأكثر تنقّلاً بين المواضيع، يلتقي مع الأسرى والاحتلال والداخل واليمين معاً. يكتب المحامي من داخل القاعة أن المحاكم العسكرية «أُعدّت منذ البدايات لتضفي على ممارسات الاحتلال شرعية كاذبة». والمحكمة العليا، المذكورة في 119 مقالاً، تظهر في كتاباته أداةً تصادق على الاعتقال الإداري، ثم مؤسسةً يهاجمها نتنياهو نفسه، وصولاً إلى نقد الرهان الفلسطيني عليها في «حين حوّلنا المحكمة العليا لمرابط خيلنا».</p><span class="th-links"><button class="tgb" data-t="qada">القضاء والمحاكم</button><button class="tgb" data-t="asra">الأسرى</button></span></div>
+        <div><b>٣. الأسرى بأسمائهم</b><p>لا يكتب عن «الأسرى» كرقم. المقالات تحمل أسماء موكّليه وقصصهم: خضر عدنان (في 13 مقالاً)، مروان البرغوثي (21)، هشام أبو هواش، خليل عواودة، سامي أبو دياك، «الغضنفر». يتقاطع ملف الأسرى مع القضاء في 39 مقالاً، ومع الاحتلال في 37، ويحضر الاعتقال الإداري في 28 مقالاً بين 2012 و2023. الإضراب عن الطعام عنده فعل حرية، لا خبر عن الجوع: «أسرى حرية وليسوا أرقاماً للنسيان».</p><span class="th-links"><button class="tgb" data-t="asra">الأسرى والحرية</button></span></div>
+        <div><b>٤. القدس: الكنيسة والذاكرة</b><p>القدس عنده مدينة ذاكرة قبل أن تكون عنواناً سياسياً. فيصل الحسيني حاضر في 28 مقالاً بين 2013 و2026، والبطريركية وأملاك الكنيسة في 19 مقالاً. ويربط مصير الحضور المسيحي بالاحتلال لا بالطائفة: «القدس تبحث عن مسيحها» (2018)، «ميلاد تحت الركام» (2023)، «مأساة فلسطين أكبر من إحراق شجرة الميلاد» (2025).</p><span class="th-links"><button class="tgb" data-t="quds">القدس</button><button class="tgb" data-t="kanisa">الكنيسة</button></span></div>
+        <div><b>٥. ما بعد السابع من أكتوبر</b><p>منذ 2023 تغيّر مركز الثقل: صار موضوع «الاحتلال والحرب» يشغل 44% من مقالات 2023 و50% من مقالات 2024 و54% من مقالات 2025. وغزة، التي كانت تُذكر في 5 إلى 17 مقالاً في السنة، صارت تُذكر في أكثر من 30 مقالاً في كلٍّ من 2024 و2025. ويحضر «السابع من أكتوبر» في 68 مقالاً تقرأ الحرب من زاوية المواطن العربي في إسرائيل.</p><span class="th-links"><button class="tgb" data-t="ihtilal">الاحتلال والحرب</button><button class="yb" data-y="2024">2024</button><button class="yb" data-y="2025">2025</button></span></div>
+        <div><b>٦. «ما العمل؟» والأمل في وجه المنزلق</b><p>سؤالان يعودان على امتداد خمس عشرة سنة. التحذير من «المنزلق» يرد في 50 مقالاً، أكثرها بين 2016 و2018، وهي الكلمة التي حمل كتابه عنوانها. وسؤال «ما العمل؟» يُطرح في 35 مقالاً، وتكرّر أكثر ما تكرّر عامي 2017 و2021. وفي المقابل ترد كلمة «الأمل» في 207 مقالات، أي أكثر من ضعفي «اليأس» (84). ويستند الأمل عنده إلى الثقافة والذاكرة: درويش في 60 مقالاً، وتوفيق زيّاد، ومرسيل خليفة.</p><span class="th-links"><button class="tgb" data-t="thaqafa">الثقافة والذاكرة</button></span></div>
       </div>
     </div>
 
@@ -1286,8 +1295,8 @@ function render(){
 }
 document.getElementById('writings').addEventListener('click',e=>{
   const m=e.target.closest('[data-more]'); if(m){lim+=24;render();return}
-  const yb=e.target.closest('.yb,[data-y]'); if(yb&&yb.dataset.y){year=yb.dataset.y;lim=24;render();if(!yb.classList.contains('yb'))document.getElementById('chips').scrollIntoView({behavior:'smooth',block:'start'});return}
-  const c=e.target.closest('.chip,.tgb,.more'); if(c){filt=c.dataset.f||c.dataset.t||filt;lim=24;render();if(!c.classList.contains('chip'))document.getElementById('chips').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const yb=e.target.closest('.yb,[data-y]'); if(yb&&yb.dataset.y){if(yb.closest('.threads'))filt=yb.closest('.th-links').querySelector('.tgb')?.dataset.t||filt;year=yb.dataset.y;lim=24;render();if(!yb.classList.contains('yb'))document.getElementById('chips').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const c=e.target.closest('.chip,.tgb,.more'); if(c){if(c.closest('.threads'))year='all';filt=c.dataset.f||c.dataset.t||filt;lim=24;render();if(!c.classList.contains('chip'))document.getElementById('chips').scrollIntoView({behavior:'smooth',block:'start'});return}
   const v=e.target.closest('.seg-b'); if(v){view=v.dataset.v;lim=24;document.querySelectorAll('.seg-b').forEach(x=>x.classList.toggle('on',x===v));render()}
 });
 document.getElementById('q').oninput=()=>{lim=24;render()};
