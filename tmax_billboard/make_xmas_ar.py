@@ -146,7 +146,7 @@ def streamers(img_rgb):
     for i in range(18):
         x0 = (i + rng.uniform(-0.3, 0.3)) / 17 * W
         length = rng.uniform(0.35, 0.92) * H
-        if x0 > 0.55 * W:                                  # keep the headline area clean
+        if x0 > 0.38 * W:                                  # keep the headline area clean
             length = rng.uniform(0.05, 0.1) * H
         A = rng.uniform(25, 95) * S
         lam = rng.uniform(170, 330) * S
@@ -200,7 +200,8 @@ def can_with_hat(length):
     lid_top = int(np.nonzero(np.array(can.getchannel("A"))[:, cw // 2] > 128)[0].min())
     hw = int(cw * 1.62)                                   # brim ~1.2x the can width
     hat = HAT.resize((hw, int(HAT.size[1] * hw / HAT.size[0])), Image.LANCZOS)
-    bx, by = int(hw * 0.375), int(hat.size[1] * 0.70)     # brim centre-bottom inside the hat
+    hat = hat.transpose(Image.FLIP_LEFT_RIGHT)            # worn backward: tail falls behind the can
+    bx, by = int(hw * 0.625), int(hat.size[1] * 0.70)     # brim centre-bottom inside the hat
     ax, ay = cw // 2, lid_top + int(cw * 0.16)            # where it sits on the can
     pad_l, pad_t = max(0, bx - ax), max(0, by - ay)
     comp = Image.new("RGBA", (pad_l + max(cw, hw - bx + ax) + s(20), pad_t + can.size[1] + s(20)), (0, 0, 0, 0))
@@ -225,7 +226,7 @@ cv[..., :3] = add(cv[..., :3], blur(halo, 110), BLUE_LT, 0.55)
 
 stream = Image.new("L", (W, H), 0)
 dst = ImageDraw.Draw(stream)
-x_start, x_end = can_x + comp.size[0] * 0.72, 0.5 * W
+x_start, x_end = can_x + comp.size[0] * 0.72, 0.39 * W
 for kk in range(7):
     for i in range(260):
         u = i / 259
@@ -267,7 +268,7 @@ for b in sorted(big, key=lambda b: cents[b]):
 people = [p.crop(p.getbbox()) for p in people]
 print("dancers:", len(people))
 # feet on the floor line, spread right of the can (heights in fraction of H)
-SLOTS = [(0.385, 0.43), (0.475, 0.45), (0.562, 0.43), (0.648, 0.36), (0.738, 0.42), (0.832, 0.42), (0.925, 0.43)]
+SLOTS = [(0.385, 0.36), (0.475, 0.355), (0.562, 0.36), (0.648, 0.31), (0.738, 0.36), (0.832, 0.36), (0.925, 0.37)]
 base_h = max(p.size[1] for p in people)
 print([p.size for p in people])
 for p, (fx, fh) in zip(people, SLOTS):
@@ -304,30 +305,11 @@ def place(mask, bbox, gold=False, color=(248, 250, 255), shadow=0.55):
 
 
 # copy, top to bottom: إشحن طاقة (white) / ميلاد مجيد (big gold)
-m3, b3 = ar_mask("إشحن طاقة", 190, 900, RIGHT, s(70))
+m3, b3 = ar_mask("إشحن طاقة", 290, 900, RIGHT, s(230))
 place(m3, b3, color=(255, 255, 255))
-m0, b0 = ar_mask("ميلاد مجيد", 255, 1000, RIGHT, b3[3] + s(45))
+m0, b0 = ar_mask("ميلاد مجيد", 370, 1000, RIGHT, b3[3] + s(50))
 place(m0, b0, gold=True)
-# battery charging icon beside إشحن طاقة
-bw, bh = s(230), s(110)
-bx1 = b3[0] - s(55)
-bx0 = bx1 - bw
-by0 = (b3[1] + b3[3]) // 2 - bh // 2
-bat = Image.new("L", (W, H), 0)
-dbt = ImageDraw.Draw(bat)
-dbt.rounded_rectangle([bx0, by0, bx1, by0 + bh], radius=s(18), outline=255, width=s(10))
-dbt.rounded_rectangle([bx0 - s(18), by0 + bh * 0.3, bx0, by0 + bh * 0.7], radius=s(6), fill=255)
-place(bat, (0, by0, 0, by0 + bh), gold=True, shadow=0.4)
-segs = Image.new("L", (W, H), 0)
-dsg = ImageDraw.Draw(segs)
-for i in range(4):          # charging from right to left (RTL)
-    sx1 = bx1 - s(19) - i * (bw - s(38)) / 4
-    dsg.rounded_rectangle([sx1 - (bw - s(38)) / 4 + s(7), by0 + s(19), sx1, by0 + bh - s(19)], radius=s(6), fill=255)
-cv = np.array(canvas, float)
-cv[..., :3] = add(cv[..., :3], blur(segs, 10), BLUE_LT, 0.8)
-cv[..., :3] = over(cv[..., :3], segs, np.array([110, 200, 255.]), 1.0)
-canvas = Image.fromarray(np.clip(cv, 0, 255).astype(np.uint8), "RGBA")
-
+print("text bottom", b0[3], "left", b0[0])
 cv = np.array(canvas, float)
 
 out = Image.fromarray(np.clip(cv[..., :3], 0, 255).astype(np.uint8))
