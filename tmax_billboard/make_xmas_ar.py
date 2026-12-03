@@ -145,9 +145,9 @@ def streamers(img_rgb):
     dl = ImageDraw.Draw(lay)
     for i in range(18):
         x0 = (i + rng.uniform(-0.3, 0.3)) / 17 * W
-        if x0 > 0.6 * W and rng.random() < 0.45:          # keep the headline area calmer
-            continue
         length = rng.uniform(0.35, 0.92) * H
+        if x0 > 0.62 * W:                                  # keep the headline area clean
+            length = rng.uniform(0.05, 0.1) * H
         A = rng.uniform(25, 95) * S
         lam = rng.uniform(170, 330) * S
         ph = rng.uniform(0, 6.28)
@@ -259,21 +259,29 @@ def santa_hat(w):
 
 
 can = Image.open(os.path.join(HERE, "tmax_can_cutout.png")).convert("RGBA")
-CAN_LEN = s(1060)
+CAN_LEN = s(1330)                      # much bigger hero can
 can = can.resize((int(can.size[0] * CAN_LEN / can.size[1]), CAN_LEN), Image.LANCZOS)
 CW = can.size[0]
 ca = np.array(can.getchannel("A")) > 128
 lid_top = int(np.nonzero(ca[:, CW // 2])[0].min())
+TILT = 14
+# hat worn pushed BACK: mirror it so the tip falls behind the can (left, away from
+# the lean), then tip it further back around the brim centre
 hat, hox, hoy = santa_hat(CW)
-pad_top = hoy
-comp = Image.new("RGBA", (max(CW, hat.size[0] - hox) + hox, can.size[1] + pad_top), (0, 0, 0, 0))
-comp.alpha_composite(can, (hox, pad_top))
-comp.alpha_composite(hat, (0, pad_top + lid_top + int(CW * 0.05) - hoy))
-TILT = 16
-comp = comp.rotate(-(33.4 - 33.4) - TILT, resample=Image.BICUBIC, expand=True)
+hat = hat.transpose(Image.FLIP_LEFT_RIGHT)
+hox = hat.size[0] - hox - CW                         # can-left x inside the mirrored hat
+BACK = 18
+pivot = (hox + CW / 2, hoy)
+hat = hat.rotate(BACK, resample=Image.BICUBIC, center=pivot)
+pad_l, pad_top = max(0, hox) + s(40), hoy + s(40)
+comp = Image.new("RGBA", (pad_l + max(CW, hat.size[0] - hox) + s(40), can.size[1] + pad_top), (0, 0, 0, 0))
+comp.alpha_composite(can, (pad_l, pad_top))
+comp.alpha_composite(hat, (pad_l - hox, pad_top + lid_top + int(CW * 0.10) - hoy))
+comp = comp.rotate(-TILT, resample=Image.BICUBIC, expand=True)
 comp = comp.crop(comp.getbbox())
-can_x = s(150)
-can_y = FLOOR + s(120) - comp.size[1]
+can_x = s(110)
+can_y = max(s(25), FLOOR + s(150) - comp.size[1])
+print("can comp", comp.size, can_y)
 
 # halo + energy stream behind the can
 halo = Image.new("L", (W, H), 0)
@@ -305,96 +313,36 @@ canvas.alpha_composite(comp, (can_x, can_y))
 
 
 # ============================ dancing silhouettes ==========================
-def dancer(dd, fx, fy, h, pose, hair="short", skirt=False, lift=0.0):
-    """Draw one black silhouette with natural proportions.
-    fx, fy: feet centre on the floor; h: body height. Angles in degrees,
-    0 = right, 90 = up (so -90 points straight down)."""
-    def v(a, L):
-        return math.cos(math.radians(a)) * L, -math.sin(math.radians(a)) * L
-
-    def capsule(a, b, t1, t2):
-        dx, dy = b[0] - a[0], b[1] - a[1]
-        n = math.hypot(dx, dy) or 1
-        nx, ny = -dy / n, dx / n
-        dd.polygon([(a[0] + nx * t1 / 2, a[1] + ny * t1 / 2), (b[0] + nx * t2 / 2, b[1] + ny * t2 / 2),
-                    (b[0] - nx * t2 / 2, b[1] - ny * t2 / 2), (a[0] - nx * t1 / 2, a[1] - ny * t1 / 2)], fill=0)
-        for p_, t_ in ((a, t1), (b, t2)):
-            dd.ellipse([p_[0] - t_ / 2, p_[1] - t_ / 2, p_[0] + t_ / 2, p_[1] + t_ / 2], fill=0)
-
-    fy -= lift * h
-    lean = pose.get("lean", 0)
-    hip = (fx + pose.get("hipx", 0) * h, fy - 0.49 * h)
-
-    def rot(px, py):            # local torso coords (x right, y up from hip) -> screen
-        c, s_ = math.cos(math.radians(lean)), math.sin(math.radians(lean))
-        return hip[0] + px * c - py * s_, hip[1] - (px * s_ + py * c)
-
-    shL, shR = rot(-0.092 * h, 0.285 * h), rot(0.092 * h, 0.285 * h)
-    waL, waR = rot(-0.062 * h, 0.12 * h), rot(0.062 * h, 0.12 * h)
-    hpL, hpR = rot(-0.07 * h, 0.0), rot(0.07 * h, 0.0)
-    dd.polygon([rot(-0.06 * h, 0.31 * h), rot(0.06 * h, 0.31 * h), shR, waR,
-                rot(0.078 * h, -0.02 * h), rot(-0.078 * h, -0.02 * h), waL, shL], fill=0)
-    for p_ in (shL, shR):
-        dd.ellipse([p_[0] - 0.035 * h, p_[1] - 0.03 * h, p_[0] + 0.035 * h, p_[1] + 0.035 * h], fill=0)
-
-    for side, sh_ in (("L", shL), ("R", shR)):
-        a1, a2 = pose["arm" + side]
-        e = (sh_[0] + v(a1, 0.155 * h)[0], sh_[1] + v(a1, 0.155 * h)[1])
-        w_ = (e[0] + v(a2, 0.145 * h)[0], e[1] + v(a2, 0.145 * h)[1])
-        capsule(sh_, e, 0.046 * h, 0.034 * h)
-        capsule(e, w_, 0.032 * h, 0.024 * h)
-        hx, hy = v(a2, 0.018 * h)
-        dd.ellipse([w_[0] + hx - 0.021 * h, w_[1] + hy - 0.024 * h, w_[0] + hx + 0.021 * h, w_[1] + hy + 0.024 * h], fill=0)
-    for side, hp in (("L", hpL), ("R", hpR)):
-        a1, a2 = pose["leg" + side]
-        kn = (hp[0] + v(a1, 0.235 * h)[0], hp[1] + v(a1, 0.235 * h)[1])
-        an = (kn[0] + v(a2, 0.235 * h)[0], kn[1] + v(a2, 0.235 * h)[1])
-        capsule(hp, kn, 0.072 * h, 0.048 * h)
-        capsule(kn, an, 0.046 * h, 0.03 * h)
-        fd = 1 if side == "R" else -1
-        dd.polygon([(an[0] - 0.02 * h, an[1] - 0.012 * h), (an[0] + fd * 0.065 * h, an[1] + 0.004 * h),
-                    (an[0] + fd * 0.065 * h, an[1] + 0.02 * h), (an[0] - 0.02 * h, an[1] + 0.02 * h)], fill=0)
-    if skirt:
-        dd.polygon([rot(-0.075 * h, 0.06 * h), rot(0.075 * h, 0.06 * h),
-                    rot(0.15 * h, -0.16 * h), rot(-0.15 * h, -0.16 * h)], fill=0)
-    # neck + head
-    nb = rot(0, 0.3 * h)
-    head = rot(0.0 + pose.get("headx", 0) * h, 0.405 * h)
-    capsule(nb, head, 0.04 * h, 0.04 * h)
-    hr = 0.058 * h
-    dd.ellipse([head[0] - hr * 0.92, head[1] - hr * 1.08, head[0] + hr * 0.92, head[1] + hr], fill=0)
-    if hair == "long":
-        dd.ellipse([head[0] - hr * 1.12, head[1] - hr * 1.15, head[0] + hr * 1.12, head[1] + hr * 0.9], fill=0)
-        capsule((head[0] - hr * 0.55, head[1]), (head[0] - hr * 0.75, head[1] + hr * 2.0), hr * 0.9, hr * 0.55)
-        capsule((head[0] + hr * 0.55, head[1]), (head[0] + hr * 0.8, head[1] + hr * 1.9), hr * 0.9, hr * 0.5)
-    elif hair == "pony":
-        capsule((head[0] + hr * 0.7, head[1] - hr * 0.5), (head[0] + hr * 1.9, head[1] + hr * 0.9), hr * 0.7, hr * 0.35)
-    elif hair == "curly":
-        for j in range(10):
-            a = math.radians(205 - j * 25)
-            cx_, cy_ = head[0] + math.cos(a) * hr * 0.95, head[1] - math.sin(a) * hr * 0.95
-            dd.ellipse([cx_ - hr * 0.38, cy_ - hr * 0.38, cx_ + hr * 0.38, cy_ + hr * 0.38], fill=0)
-
-
-k = 2
-crowd = Image.new("L", (W * k, H * k), 255)
-dc = ImageDraw.Draw(crowd)
-POSES = [   # x (fraction of width), height (fraction of H), pose, hair, skirt, jump
-    (0.335, 0.37, dict(armL=(118, 100), armR=(62, 80), legL=(-100, -94), legR=(-78, -86), lean=4), "pony", False, 0),
-    (0.425, 0.39, dict(armL=(150, 95), armR=(35, 82), legL=(-108, -92), legR=(-74, -96), lean=-4), "short", False, 0),
-    (0.515, 0.37, dict(armL=(135, 120), armR=(45, 60), legL=(-125, -165), legR=(-62, -15), lean=2), "long", False, 0.15),
-    (0.605, 0.38, dict(armL=(-125, -50), armR=(68, 85), legL=(-100, -90), legR=(-68, -100), lean=7, hipx=0.02), "curly", False, 0),
-    (0.70, 0.31, dict(armL=(170, 140), armR=(-55, -10), legL=(-108, -84), legR=(-76, -98), lean=-5), "long", True, 0),
-    (0.795, 0.30, dict(armL=(-150, 75), armR=(-30, 105), legL=(-100, -92), legR=(-64, -112), lean=6), "short", False, 0),
-    (0.89, 0.31, dict(armL=(-115, -75), armR=(20, 55), legL=(-96, -100), legR=(-84, -80), lean=-3), "pony", True, 0),
-]
-for fxr, hr_, pose, hair, skirt, lift in POSES:
-    dancer(dc, fxr * W * k, (FLOOR + s(4)) * k, hr_ * H * k, pose, hair, skirt, lift)
-crowd = crowd.filter(ImageFilter.GaussianBlur(7 * S * k)).point(lambda v: 255 if v > 150 else 0)   # fuse joints organically
-crowd = crowd.resize((W, H), Image.LANCZOS)
-sil = Image.new("RGBA", (W, H), (2, 4, 12, 255))
-sil.putalpha(Image.eval(crowd, lambda v: 255 - v))
-canvas.alpha_composite(sil)
+# real-person dancer silhouettes (see extract_dancers.py), split into individuals
+strip = Image.open(os.path.join(HERE, "dancers_silhouettes.png"))
+from scipy import ndimage
+sa = np.array(strip.getchannel("A")) > 20
+lab, n = ndimage.label(sa, structure=np.ones((3, 3)))
+areas = ndimage.sum(sa, lab, range(1, n + 1))
+big = [i + 1 for i in np.argsort(-areas)[:7]]
+cents = {i: ndimage.center_of_mass(sa, lab, i)[1] for i in range(1, n + 1)}
+owner = {i: min(big, key=lambda b: abs(cents[b] - cents[i])) for i in range(1, n + 1)}
+sal = np.array(strip.getchannel("A"))
+people = []
+for b in sorted(big, key=lambda b: cents[b]):
+    keep = np.isin(lab, [i for i in owner if owner[i] == b])
+    keep = ndimage.binary_dilation(keep, iterations=2)
+    p = strip.copy()
+    p.putalpha(Image.fromarray(np.where(keep, sal, 0).astype(np.uint8)))
+    people.append(p)
+people = [p.crop(p.getbbox()) for p in people]
+print("dancers:", len(people))
+# feet on the floor line, spread right of the can (heights in fraction of H)
+SLOTS = [(0.385, 0.43), (0.475, 0.45), (0.562, 0.43), (0.648, 0.36), (0.738, 0.42), (0.832, 0.42), (0.925, 0.43)]
+base_h = max(p.size[1] for p in people)
+print([p.size for p in people])
+for p, (fx, fh) in zip(people, SLOTS):
+    sc = fh * H / base_h
+    pr = p.resize((max(1, int(p.size[0] * sc)), max(1, int(p.size[1] * sc))), Image.LANCZOS)
+    feet = FLOOR + s(4)
+    if p is people[3]:                    # the jumper stays in the air
+        feet -= int(0.05 * H)
+    canvas.alpha_composite(pr, (int(fx * W - pr.size[0] / 2), feet - pr.size[1]))
 
 # ============================ stage floor ==================================
 cv = np.array(canvas, float)
@@ -418,28 +366,18 @@ def place(mask, bbox, gold=False, color=(248, 250, 255), shadow=0.55):
         canvas.paste(color, (0, 0), mask)
 
 
-# TMAX logo, top right
-LW = s(560)
-lg = LOGO.resize((LW, int(LW * LOGO.size[1] / LOGO.size[0])), Image.LANCZOS)
-lm = Image.new("L", (W, H), 0)
-lm.paste(lg, (RIGHT - LW, s(95)))
-place(lm, (0, s(95), 0, s(95) + lg.size[1]), gold=True)
-ed = Image.new("L", (W, H), 0)
-ImageDraw.Draw(ed).text((RIGHT - LW + int(LW * 0.44), s(95) - s(4)), "ENERGY DRINK",
-                        font=ImageFont.truetype("/usr/share/fonts/truetype/freefont/FreeSerifItalic.ttf", s(40)),
-                        fill=255)
-canvas.paste((236, 238, 245, 255), (0, 0), ed)
-
-y = s(95) + lg.size[1] + s(40)
-m1, b1 = ar_mask("العيد أحلى مع", 190, 900, RIGHT, y)
+# headline: ميلاد مجيد, big gold (replaces the logo, top right)
+m0, b0 = ar_mask("ميلاد مجيد", 215, 1000, RIGHT, s(40))
+place(m0, b0, gold=True)
+m1, b1 = ar_mask("العيد أحلى مع", 125, 800, RIGHT, b0[3] + s(35))
 place(m1, b1)
-m2, b2 = ar_mask("طاقات جديدة", 255, 1000, RIGHT, b1[3] + s(45))
+m2, b2 = ar_mask("طاقات جديدة", 150, 900, RIGHT, b1[3] + s(25))
 place(m2, b2, gold=True)
 
 # CTA: battery charging + اشحن طاقة
-m3, b3 = ar_mask("اشحن طاقة", 120, 800, RIGHT, b2[3] + s(55))
+m3, b3 = ar_mask("اشحن طاقة", 110, 800, RIGHT, b2[3] + s(35))
 place(m3, b3, color=(255, 255, 255))
-bw, bh = s(190), s(92)
+bw, bh = s(170), s(82)
 bx1 = b3[0] - s(45)
 bx0 = bx1 - bw
 by0 = (b3[1] + b3[3]) // 2 - bh // 2
@@ -458,18 +396,7 @@ cv[..., :3] = add(cv[..., :3], blur(segs, 10), BLUE_LT, 0.8)
 cv[..., :3] = over(cv[..., :3], segs, np.array([110, 200, 255.]), 1.0)
 canvas = Image.fromarray(np.clip(cv, 0, 255).astype(np.uint8), "RGBA")
 
-# ميلاد مجيد on the stage floor, flanked by sparkles
-mw = cairo(92 * S, 700).getlength("ميلاد مجيد", direction="rtl", language="ar")
-m4, b4 = ar_mask("ميلاد مجيد", 92, 700, int(0.62 * W + mw / 2), FLOOR + (H - FLOOR) // 2 - s(48))
-place(m4, b4, gold=True, shadow=0.0)
-sp = Image.new("L", (W, H), 0)
-dsp2 = ImageDraw.Draw(sp)
-for xc in (b4[0] - s(60), b4[2] + s(60)):
-    yc = (b4[1] + b4[3]) // 2
-    dsp2.polygon(star_pts(xc, yc, s(30), s(4), n=4), fill=255)
 cv = np.array(canvas, float)
-cv[..., :3] = add(cv[..., :3], blur(sp, 6), GOLD_A, 0.7)
-cv[..., :3] = over(cv[..., :3], sp, np.array([255, 235, 170.]), 1.0)
 
 out = Image.fromarray(np.clip(cv[..., :3], 0, 255).astype(np.uint8))
 out.save(os.path.join(HERE, "tmax_xmas_ar_billboard_6x3m.png"))
