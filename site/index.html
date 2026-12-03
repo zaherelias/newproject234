@@ -264,7 +264,7 @@ footer a{color:var(--accent-2)}
       <p>مقالات رأي نُشرت في صحف ومواقع عربية. ابحث بالعنوان أو صنّف حسب الموضوع.</p>
     </div>
     <div class="toolbar">
-      <input id="q" type="search" placeholder="ابحث في العناوين…" aria-label="بحث">
+      <input id="q" type="search" placeholder="ابحث بالعنوان أو الموضوع أو اسم الموقع…" aria-label="بحث">
       <button class="chip on" data-f="all">الكل</button>
       <button class="chip" data-f="quds">القدس</button>
       <button class="chip" data-f="asra">الأسرى والقضاء</button>
@@ -277,6 +277,7 @@ footer a{color:var(--accent-2)}
       <strong style="align-self:center">أرشيف كتاباته:</strong>
       <a href="https://www.alquds.co.uk/writers/%d8%ac%d9%88%d8%a7%d8%af-%d8%a8%d9%88%d9%84%d8%b3/" target="_blank" rel="noopener">القدس العربي</a>
       <a href="https://www.alquds.com/ar/writers/1238" target="_blank" rel="noopener">صحيفة القدس</a>
+      <a href="https://www.ahewar.org/m.asp?i=3669" target="_blank" rel="noopener">الحوار المتمدن (أكثر من 760 مقالاً)</a>
       <a href="https://arabi21.com/authors/1883/0/0/%D8%AC%D9%88%D8%A7%D8%AF-%D8%A8%D9%88%D9%84%D8%B3" target="_blank" rel="noopener">عربي 21</a>
       <a href="https://www.yafita.com/203/%D8%AC%D9%88%D8%A7%D8%AF-%D8%A8%D9%88%D9%84%D8%B3" target="_blank" rel="noopener">يافطة</a>
       <a href="https://arabnews.us/?s=%D8%AC%D9%88%D8%A7%D8%AF+%D8%A8%D9%88%D9%84%D8%B3" target="_blank" rel="noopener">أخبار العرب</a>
@@ -369,7 +370,19 @@ footer a{color:var(--accent-2)}
 
 <script>
 const ARTICLES=[
- {t:"سأصوّت للقائمة المشتركة، صوّتوا يا عرب الداخل ولا تقامروا",d:"2026-10-22",o:"يافطة / الحوار المتمدن",c:"dakhel",s:"دعوة إلى المشاركة في الانتخابات ودعم القائمة المشتركة.",u:"https://www.ahewar.org/debat/show.art.asp?aid=940314"},
+ {t:"من كهانا الأول إلى كهانا الثاني والاختيارات بين السيء والأسوأ",d:"2026-11",o:"الحوار المتمدن",c:"dakhel",s:"مقارنة بين خطاب نتنياهو في الكنيست وإرث كهانا، وخيارات المواطنين العرب.",u:"https://www.ahewar.org/debat/show.art.asp?aid=943074"},
+ {t:"من استعادة المبادرة إلى مسؤولية الفعل؛ الفاشية في إسرائيل لم تُهزم",d:"2026-11",o:"الحوار المتمدن",c:"dakhel",s:"قراءة في المشهد بعد الانتخابات الإسرائيلية.",u:"https://www.ahewar.org/debat/show.art.asp?aid=942196"},
+ {t:"التصويت العربي واستعادة المبادرة: بين تأكيد الهوية وتحدي الإقصاء",d:"2026-10",o:"الحوار المتمدن",c:"dakhel",s:"الصوت العربي بين الهوية ومحاولات الإقصاء.",u:"https://www.ahewar.org/debat/show.art.asp?aid=941217"},
+ {t:"لا تراهنوا على المارثة: الانتخابات الإسرائيلية ومسؤولية الصوت العربي",d:"2026-10",o:"الحوار المتمدن",c:"dakhel",s:"ضد القراءة القدرية للانتخابات، ودفاعاً عن المشاركة.",u:"https://www.ahewar.org/debat/show.art.asp?aid=939361"},
+ {t:"«دير حجلة» والحقيقة الغائبة على دروب الآلام",d:"2026-10",o:"الحوار المتمدن",c:"quds",s:"يطالب البطريركية الأرثوذكسية بكشف وثائق تسجيل أراضي الدير ووضعها الحالي.",u:"https://www.ahewar.org/debat/show.art.asp?aid=938367"},
+ {t:"مرحلة «التشطيب» انتهت والمعركة الحاسمة أمامنا",d:"2026-09",o:"الحوار المتمدن",c:"dakhel",s:"بعد محاولات شطب القوائم العربية من الانتخابات.",u:"https://www.ahewar.org/debat/show.art.asp?aid=937592"},
+ {t:"محكمة، مسرحية من فصلين: الحقّ والحكّ",d:"2026-09",o:"الحوار المتمدن",c:"asra",s:"مشاهد من قاعة المحكمة بعين المحامي.",u:"https://www.ahewar.org/debat/show.art.asp?aid=937311"},
+ {t:"حين حوّلنا المحكمة العليا الإسرائيلية لمرابط خيلنا",d:"2026-09",o:"الحوار المتمدن",c:"asra",s:"مراجعة نقدية للتعويل الفلسطيني على المحكمة العليا الإسرائيلية.",u:"https://www.ahewar.org/debat/show.art.asp?aid=936358"},
+ {t:"الانتخابات الإسرائيلية، مصير بين المقاطعة والتشويه والتقصير",d:"2026-09",o:"الحوار المتمدن",c:"dakhel",s:"في جدل المقاطعة والمشاركة لدى المواطنين العرب.",u:"https://www.ahewar.org/debat/show.art.asp?aid=934436"},
+ {t:"«من يزرع الشوك لا يحصد به عنباً»",d:"2012",o:"الحوار المتمدن",c:"quds",s:"عن اتفاق مُعلن بين الفاتيكان وإسرائيل وأثره على الكنيسة والقدس.",u:"https://www.ahewar.org/debat/show.art.asp?aid=311825"},
+ {t:"محمود درويش: ما زلت واقفاً على الريح بيننا!",d:"",o:"القدس العربي",c:"other",s:"في ذكرى رحيل محمود درويش.",u:"https://www.alquds.co.uk/%D9%85%D8%AD%D9%85%D9%88%D8%AF-%D8%AF%D8%B1%D9%88%D9%8A%D8%B4%D8%8C-%D9%85%D8%A7-%D8%B2%D9%84%D8%AA-%D9%88%D8%A7%D9%82%D9%81%D8%A7-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B1%D9%8A%D8%AD-%D8%A8%D9%8A%D9%86/"},
+ {t:"فلسطين على موعد مع الوجع في موسم الجوع الكبير",d:"",o:"أخبار العرب",c:"asra",s:"عن إضرابات الأسرى عن الطعام.",u:"https://arabnews.us/archives/3462"},
+ {t:"سأصوّت للقائمة المشتركة، صوّتوا يا عرب الداخل ولا تقامروا",d:"2026-10-22",o:"الحوار المتمدن",c:"dakhel",s:"دعوة إلى المشاركة في الانتخابات ودعم القائمة المشتركة.",u:"https://www.ahewar.org/debat/show.art.asp?aid=940314"},
  {t:"حين يصبح الأسوأ هو الواقع، من سيجرؤ على الكلام",d:"2026-11-19",o:"يافطة",c:"other",s:"عن الصمت والخوف حين يتحوّل الأسوأ إلى واقع يومي.",u:"https://www.yafita.com/a/3041803/%D8%AD%D9%8A%D9%86-%D9%8A%D8%B5%D8%A8%D8%AD-%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A3-%D9%87%D9%88-%D8%A7%D9%84%D9%88%D8%A7%D9%82%D8%B9-%D9%85%D9%86-%D8%B3%D9%8A%D8%AC%D8%B1%D8%A4-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%83%D9%84%D8%A7%D9%85-%D8%AC%D9%88%D8%A7%D8%AF-%D8%A8%D9%88%D9%84%D8%B3"},
  {t:"عيون الأسرى في فلسطين فرّارة",d:"2026-07-30",o:"يافطة / نيسان",c:"asra",s:"شهادة طبيب أسير لمحاميه عن أوضاع الأسرى في السجون.",u:"https://www.yafita.com/a/3038543/%D8%B9%D9%8A%D9%88%D9%86-%D8%A7%D9%84%D8%A3%D8%B3%D8%B1%D9%89-%D9%81%D9%8A-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86-%D9%81%D8%B1%D9%91%D8%A7%D8%B1%D8%A9-%D8%AC%D9%88%D8%A7%D8%AF-%D8%A8%D9%88%D9%84%D8%B3"},
  {t:"محكمة عوفر: حين تحكي الضحية",d:"",o:"القدس العربي",c:"asra",s:"عائلات الأسرى لا ترى أبناءها إلا عبر شاشة، والكلام ممنوع.",u:"https://www.alquds.co.uk/%D9%85%D8%AD%D9%83%D9%85%D8%A9-%D8%B9%D9%88%D9%81%D8%B1-%D8%AD%D9%8A%D9%86-%D8%AA%D8%AD%D9%83%D9%8A-%D8%A7%D9%84%D8%B6%D8%AD%D9%8A%D8%A9/"},
@@ -384,11 +397,11 @@ const ARTICLES=[
  {t:"تسعة شهور مضت والغدُ بظهر الغيب",d:"",o:"أخبار العرب",c:"other",s:"مقال رأي في الشأن السياسي.",u:"https://arabnews.us/archives/10618"},
  {t:"اتركوا مانديلا من فضلكم",d:"2016-03-17",o:"يافطة",c:"other",s:"مقال رأي في الشأن السياسي.",u:"https://www.yafita.com/a/2189491/%D8%A7%D8%AA%D8%B1%D9%83%D9%88%D8%A7-%D9%85%D8%A7%D9%86%D8%AF%D9%8A%D9%84%D8%A7-%D9%85%D9%86-%D9%81%D8%B6%D9%84%D9%83%D9%85-%D8%AC%D9%88%D8%A7%D8%AF-%D8%A8%D9%88%D9%84%D8%B3/"}
 ];
-const fmt=d=>{if(!d)return"";if(/^\d{4}$/.test(d))return d;const x=new Date(d);return x.toLocaleDateString('ar',{year:'numeric',month:'long',day:'numeric'})};
+const fmt=d=>{if(!d)return"";if(/^\d{4}$/.test(d))return d;if(/^\d{4}-\d{2}$/.test(d))return new Date(d+'-01').toLocaleDateString('ar',{year:'numeric',month:'long'});const x=new Date(d);return x.toLocaleDateString('ar',{year:'numeric',month:'long',day:'numeric'})};
 let filt="all";
 function render(){
   const q=document.getElementById('q').value.trim();
-  const list=ARTICLES.filter(a=>(filt==="all"||a.c===filt)&&(!q||a.t.includes(q)||a.s.includes(q)));
+  const list=ARTICLES.slice().sort((a,b)=>(b.d||'0').localeCompare(a.d||'0')).filter(a=>(filt==="all"||a.c===filt)&&(!q||a.t.includes(q)||a.s.includes(q)||a.o.includes(q)));
   document.getElementById('articles').innerHTML=list.map(a=>`<article class="art"><div class="meta"><span>${a.o}</span><span>${fmt(a.d)}</span></div><h3><a href="${a.u}" target="_blank" rel="noopener">${a.t}</a></h3><p>${a.s}</p><a class="go" href="${a.u}" target="_blank" rel="noopener">اقرأ المقال ←</a></article>`).join("");
   document.getElementById('empty').style.display=list.length?"none":"block";
 }
