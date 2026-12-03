@@ -144,6 +144,18 @@ section{padding:84px 0;border-bottom:1px solid var(--line)}
 .more{margin-top:14px;font:inherit;font-size:15px;font-weight:600;color:var(--accent);background:none;border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer}
 .more:hover{background:var(--card)}
 .tgb:hover{background:#e7d5b5}
+.book{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start}
+.cover{aspect-ratio:2/3;background:linear-gradient(160deg,#8a1c1c,#4a0e0e);border-radius:6px 14px 14px 6px;box-shadow:inset 10px 0 18px rgba(0,0,0,.35),0 18px 34px rgba(40,20,10,.25);display:flex;align-items:center;justify-content:center;text-align:center;color:#f3e7cf;padding:24px}
+.cover span{display:block;font-size:15px;letter-spacing:1px;color:#e0c48d}
+.cover b{display:block;font-family:var(--serif);font-size:40px;line-height:1.3;margin:22px 0}
+.cover small{font-size:14px;border-top:1px solid rgba(224,196,141,.5);padding-top:8px}
+.book-body p{margin:0 0 14px}
+.book-body h4{font-family:var(--serif);font-size:24px;margin:22px 0 8px}
+.toc{list-style:none;padding:0;margin:0 0 16px}
+.toc li{padding:10px 0;border-bottom:1px dashed var(--line);font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.toc .tgb{font-weight:400}
+.muted{color:var(--muted);font-size:14.5px}
+@media (max-width:860px){.book{grid-template-columns:1fr}.cover{max-width:220px}}
 footer{background:var(--deep);color:#cfc6b6;padding:46px 0;font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer a{color:var(--accent-2)}
@@ -171,6 +183,7 @@ footer a{color:var(--accent-2)}
     <nav><ul id="menu">
       <li><a href="#bio">السيرة</a></li>
       <li><a href="#cases">العمل القضائي</a></li>
+      <li><a href="#books">الكتاب</a></li>
       <li><a href="#writings">الكتابات السياسية</a></li>
       <li><a href="#hebrew">بالعبرية</a></li>
       <li><a href="#videos">مقابلات مصوّرة</a></li>
@@ -207,7 +220,7 @@ footer a{color:var(--accent-2)}
       <div class="bio-text">
         <p>وُلد جواد بولس عام 1956 في قرية كفر ياسيف في الجليل، لعائلة عربية مسيحية، وتخرّج من كلية الحقوق في الجامعة العبرية في القدس عام 1980. يقيم في القدس حيث يدير مكتب محاماة خاصاً.</p>
         <p>ارتبط اسمه بقضايا الأسرى الفلسطينيين: ترأّس الوحدة القانونية في نادي الأسير الفلسطيني، وترافع أمام المحاكم العسكرية والمحكمة العليا الإسرائيلية في ملفات بارزة، من محاكمة القائد الأسير مروان البرغوثي، إلى قضايا الأسرى المضربين عن الطعام ضد الاعتقال الإداري.</p>
-        <p>إلى جانب المحاماة، يكتب بولس منذ عام 2011 على الأقل مقالاً سياسياً أسبوعياً بالعربية — أكثر من 760 مقالاً في «الحوار المتمدن» وحده —، تنشره صحف ومواقع عدّة منها «القدس العربي» و«القدس»، وتُترجَم مقالاته إلى العبرية في «هآرتس» و«واينت»، ويتناول فيه شؤون القدس، والفلسطينيين في الداخل، والقضاء الإسرائيلي، وأحوال الأسرى، والحضور المسيحي في الأرض المقدسة.</p>
+        <p>صدر له كتاب «احذر… منزلق خطر!» الذي يضمّ سبعين مقالاً. وإلى جانب المحاماة، يكتب بولس منذ عام 2011 على الأقل مقالاً سياسياً أسبوعياً بالعربية — أكثر من 760 مقالاً في «الحوار المتمدن» وحده —، تنشره صحف ومواقع عدّة منها «القدس العربي» و«القدس»، وتُترجَم مقالاته إلى العبرية في «هآرتس» و«واينت»، ويتناول فيه شؤون القدس، والفلسطينيين في الداخل، والقضاء الإسرائيلي، وأحوال الأسرى، والحضور المسيحي في الأرض المقدسة.</p>
       </div>
       <dl class="facts">
         <div><dt>مكان الولادة</dt><dd>كفر ياسيف، الجليل (1956)</dd></div>
@@ -284,6 +297,32 @@ footer a{color:var(--accent-2)}
         <div class="srcs"><a href="https://english.wafa.ps/Pages/Details/127341" target="_blank" rel="noopener">وفا</a><a href="https://www.alaraby.com/news/%D9%85%D8%B6%D8%B1%D8%A8-%D8%B9%D9%86-%D8%A7%D9%84%D8%B7%D8%B9%D8%A7%D9%85-%D9%85%D9%86%D8%B0-71-%D9%8A%D9%88%D9%85%D9%8B%D8%A7-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A7%D9%84%D8%A7%D8%B9%D8%AA%D9%82%D8%A7%D9%84-%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D9%8A-%D9%81%D9%8A-%D8%AD%D9%82-%D8%A7%D9%84%D8%A3%D8%B3%D9%8A%D8%B1-%D8%A3%D8%A8%D9%88-%D9%87%D9%88%D8%A7%D8%B4" target="_blank" rel="noopener">العربي الجديد</a><a href="https://arabnews.us/archives/3983" target="_blank" rel="noopener">مقاله: «انتصار صغير في زمن الهزائم الكبرى»</a></div>
       </div></li>
     </ol>
+  </div>
+</section>
+
+<section id="books">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><small>مؤلفات</small>كتاب «احذر… منزلق خطر!»</h2>
+      <p>مجموعة مقالات للمحامي والكاتب جواد بولس في كتاب واحد.</p>
+    </div>
+    <div class="book">
+      <div class="cover"><div><span>جواد بولس</span><b>احذر…<br>منزلق خطر!</b><small>مقالات</small></div></div>
+      <div class="book-body">
+        <p>يضمّ الكتاب <strong>سبعين مقالاً</strong>، يدور معظمها حول الوعي الوطني والانتماء إلى قضايا الشعب وهمومه. ويحذّر فيها الكاتب من الانجرار وراء الشعارات السياسية غير المسؤولة والسطحية، التي تخدم مكاسب فئوية ضيقة لا مستقبل الناس.</p>
+        <p><strong>الإهداء:</strong> إلى المحامية فيليتسيا لانغر، وحنا نقارة، وفيصل الحسيني. وأراد به أن يقول إن القضية الفلسطينية ليست حكراً على فئة دون أخرى.</p>
+        <p><strong>ندوة:</strong> عُقدت حول الكتاب ندوة أدبية في مكتبة «أبو سلمى» في الناصرة، تناولت أيضاً دور المحامين العرب في الحياة الثقافية.</p>
+        <h4>من مقالات الكتاب</h4>
+        <ul class="toc">
+          <li>احذر… منزلق خطر! <span class="tgb" data-t="dakhel">الداخل الفلسطيني والانتخابات</span></li>
+          <li>القدس والغفران <span class="tgb" data-t="quds">القدس</span><span class="tgb" data-t="thaqafa">الثقافة والذاكرة</span></li>
+          <li>فيصل الحسيني جرح القدس <span class="tgb" data-t="quds">القدس</span><span class="tgb" data-t="thaqafa">الثقافة والذاكرة</span></li>
+          <li>يوم استقلالهم يوم نكبتنا <span class="tgb" data-t="ihtilal">الاحتلال والحرب</span><span class="tgb" data-t="thaqafa">الثقافة والذاكرة</span></li>
+        </ul>
+        <p class="muted">لم يُنشر فهرس الكتاب الكامل على الإنترنت؛ تُضاف بقية المقالات السبعين إلى الأرشيف مصنّفةً حسب مواضيعها حين يتوفر الفهرس.</p>
+        <a class="btn primary" href="#writings" id="bookBtn">عرض مقالات الكتاب في الأرشيف</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -411,6 +450,10 @@ footer a{color:var(--accent-2)}
 
 <script>
 const ARTICLES=[
+{"t":"احذر… منزلق خطر!","d":"","o":"كتاب «احذر… منزلق خطر!»","tg":["dakhel"],"s":"المقال الذي حمل الكتاب عنوانه: تحذير من الانجرار وراء الشعارات السياسية غير المسؤولة.","u":"#books"},
+{"t":"القدس والغفران","d":"","o":"كتاب «احذر… منزلق خطر!»","tg":["quds","thaqafa"],"s":"تأمّل في القدس بعد رحيل فيصل الحسيني.","u":"#books"},
+{"t":"فيصل الحسيني جرح القدس","d":"","o":"كتاب «احذر… منزلق خطر!»","tg":["quds","thaqafa"],"s":"في رثاء فيصل الحسيني ومكانته في القدس.","u":"#books"},
+{"t":"يوم استقلالهم يوم نكبتنا","d":"","o":"كتاب «احذر… منزلق خطر!»","tg":["ihtilal","thaqafa"],"s":"عن ذكرى النكبة في مقابل «يوم الاستقلال» الإسرائيلي.","u":"#books"},
  {t:"أقبح من عالم بدون عيد العمال",d:"2026-04-30",o:"يافطة",tg:["thaqafa"],s:"في يوم العمال: عن عالم يفقد قيمه.",u:"https://www.yafita.com/a/3035577/%D8%A3%D9%82%D8%A8%D8%AD-%D9%85%D9%86-%D8%B9%D8%A7%D9%84%D9%85-%D8%A8%D8%AF%D9%88%D9%86-%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D9%84-%D8%AC%D9%88%D8%A7%D8%AF-%D8%A8%D9%88%D9%84%D8%B3"},
  {t:"غصّات عام مضى، غصّات عام جديد — حروب غير مقدّسة",d:"2026-01-08",o:"يافطة",tg:["ihtilal"],s:"جردة عام من الحروب، وقلق من العام الجديد.",u:"https://www.yafita.com/a/3033241/%D8%BA%D8%B5%D8%A7%D8%AA-%D8%B9%D8%A7%D9%85-%D9%85%D8%B6%D9%89-%D8%BA%D8%B5%D8%A7%D8%AA-%D8%B9%D8%A7%D9%85-%D8%AC%D8%AF%D9%8A%D8%AF-%D8%AD%D8%B1%D9%88%D8%A8-%D8%BA%D9%8A%D8%B1-%D9%85%D9%82%D8%AF%D8%B3%D8%A9-%D8%AC%D9%88%D8%A7%D8%AF-%D8%A8%D9%88%D9%84%D8%B3/"},
  {t:"في ذكرى رحيل نقولا زيادة",d:"2025-07-24",o:"يافطة",tg:["thaqafa"],s:"استذكار المؤرخ نقولا زيادة، ورحلة بين القدس ويافا والناصرة.",u:"https://www.yafita.com/a/3029719/%D9%81%D9%8A-%D8%B0%D9%83%D8%B1%D9%89-%D8%B1%D8%AD%D9%8A%D9%84-%D9%86%D9%82%D9%88%D9%84%D8%A7-%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9-%D8%B9%D9%88%D8%AF%D8%A9-%D8%A7%D9%84%D9%89/"},
@@ -1198,7 +1241,7 @@ ARTICLES.forEach(a=>a.tg.forEach(x=>a.tg.forEach(y=>{if(x!==y)CO[x][y]=(CO[x][y]
 const count=k=>ARTICLES.filter(a=>a.tg.includes(k)).length;
 const YEARS=[...new Set(ARTICLES.map(a=>a.d.slice(0,4)).filter(Boolean))].sort().reverse();
 function card(a){
-  return `<article class="art"><div class="meta"><span>${a.o}</span><span>${fmt(a.d)}</span></div><h3><a href="${a.u}" target="_blank" rel="noopener">${a.t}</a></h3><p>${a.s}</p><div class="tg">${a.tg.map(t=>`<button class="tgb" data-t="${t}">${TOPICS[t].n}</button>`).join("")}</div><a class="go" href="${a.u}" target="_blank" rel="noopener">اقرأ المقال ←</a></article>`;
+  return `<article class="art"><div class="meta"><span>${a.o}</span><span>${fmt(a.d)}</span></div><h3><a href="${a.u}"${a.u[0]==="#"?"":` target="_blank" rel="noopener"`}>${a.t}</a></h3><p>${a.s}</p><div class="tg">${a.tg.map(t=>`<button class="tgb" data-t="${t}">${TOPICS[t].n}</button>`).join("")}</div>${a.u[0]==="#"?`<a class="go" href="#books">من كتاب «منزلق خطر!» ←</a>`:`<a class="go" href="${a.u}" target="_blank" rel="noopener">اقرأ المقال ←</a>`}</article>`;
 }
 function chips(){
   document.getElementById('chips').innerHTML=`<button class="chip ${filt==='all'?'on':''}" data-f="all">كل المواضيع <small>${ARTICLES.length}</small></button>`+
@@ -1248,6 +1291,8 @@ document.getElementById('writings').addEventListener('click',e=>{
   const v=e.target.closest('.seg-b'); if(v){view=v.dataset.v;lim=24;document.querySelectorAll('.seg-b').forEach(x=>x.classList.toggle('on',x===v));render()}
 });
 document.getElementById('q').oninput=()=>{lim=24;render()};
+document.getElementById('bookBtn').onclick=()=>{document.getElementById('q').value='منزلق خطر!';filt='all';year='all';lim=24;render()};
+document.querySelectorAll('#books .tgb').forEach(b=>b.onclick=()=>{document.getElementById('q').value='';filt=b.dataset.t;year='all';lim=24;render();document.getElementById('chips').scrollIntoView({behavior:'smooth',block:'start'})});
 render();
 document.querySelectorAll('.yt').forEach(el=>{
   const id=el.dataset.id;
