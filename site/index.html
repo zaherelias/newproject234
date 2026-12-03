@@ -114,6 +114,30 @@ section{padding:84px 0;border-bottom:1px solid var(--line)}
 .press h3{font-size:17.5px;margin:4px 0 6px;line-height:1.6}
 .press p{margin:0;color:var(--muted);font-size:14.5px}
 
+
+.threads{background:var(--deep);color:#e9e2d4;border-radius:18px;padding:28px 30px;margin-bottom:34px}
+.threads h3{font-family:var(--serif);font-size:28px;margin:0 0 16px;color:#fff}
+.thread-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.thread-grid b{color:var(--accent-2);font-size:17px}
+.thread-grid p{margin:6px 0 0;font-size:15px;color:#cfc6b6;line-height:1.75}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg-b{border:0;background:none;font:inherit;font-size:15px;padding:8px 16px;border-radius:8px;cursor:pointer}
+.seg-b.on{background:var(--accent);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chip small{opacity:.65;margin-right:4px}
+.group{margin-bottom:46px}
+.ghead{border-right:4px solid var(--accent);padding:2px 16px 0 0;margin-bottom:18px}
+.ghead.year{border-color:var(--accent-2)}
+.ghead h3{font-family:var(--serif);font-size:30px;margin:0}
+.ghead h3 small{font-family:var(--sans);font-size:14px;color:var(--muted);font-weight:400;margin-right:8px}
+.ghead p{margin:2px 0 8px;color:var(--muted)}
+.rel{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px}
+.rel span{color:var(--muted)}
+.tg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tgb{font:inherit;font-size:12.5px;background:#f1e7d6;color:#7a5a22;border:0;border-radius:99px;padding:3px 10px;cursor:pointer}
+.more{margin-top:14px;font:inherit;font-size:15px;font-weight:600;color:var(--accent);background:none;border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer}
+.more:hover{background:var(--card)}
+.tgb:hover{background:#e7d5b5}
 footer{background:var(--deep);color:#cfc6b6;padding:46px 0;font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer a{color:var(--accent-2)}
@@ -260,18 +284,29 @@ footer a{color:var(--accent-2)}
 <section id="writings">
   <div class="wrap">
     <div class="sec-head">
-      <h2><small>الكتابات السياسية</small>مقالات مختارة</h2>
-      <p>مقالات رأي نُشرت في صحف ومواقع عربية. ابحث بالعنوان أو صنّف حسب الموضوع.</p>
+      <h2><small>الكتابات السياسية</small>المقالات حسب الموضوع والتاريخ</h2>
+      <p>كل مقال مصنّف في موضوع أو أكثر. اختر طريقة العرض، أو صفِّ حسب موضوع، أو ابحث بالعنوان أو اسم الموقع.</p>
     </div>
+
+    <div class="threads">
+      <h3>الخيوط المشتركة بين المواضيع</h3>
+      <div class="thread-grid">
+        <div><b>المحكمة بوصفها مرآة السياسة</b><p>القضاء الإسرائيلي حاضر في كل المواضيع: من قاعات المحاكم العسكرية التي يُحاكَم فيها الأسرى، إلى المحكمة العليا التي يُعوَّل عليها في الطعن بشطب القوائم العربية. يرى بولس أن المحكمة فقدت ما تبقّى من استقلاليتها، وينتقد الرهان الفلسطيني عليها.</p></div>
+        <div><b>القدس: المكان والذاكرة والكنيسة</b><p>تلتقي في القدس ثلاثة خطوط: الاحتلال اليومي (حاجز قلنديا)، وذاكرة قادتها (فيصل الحسيني)، ومصير الحضور المسيحي وأملاك الكنيسة (دير حجلة، اتفاق الفاتيكان).</p></div>
+        <div><b>الداخل في مواجهة صعود اليمين</b><p>مقالات الانتخابات والصوت العربي تتقاطع مع تحليله لصعود الفاشية والكهانية: المشاركة السياسية عنده فعلُ دفاع عن الوجود، لا مجرد خيار انتخابي.</p></div>
+        <div><b>الحرية: من الزنزانة إلى الذاكرة</b><p>تربط فكرة الحرية بين كتاباته عن الأسرى المضربين، وكتاباته في الثقافة والذاكرة: درويش، ومانديلا، والنكبة.</p></div>
+      </div>
+    </div>
+
     <div class="toolbar">
+      <div class="seg" role="tablist">
+        <button class="seg-b on" data-v="topic">حسب الموضوع</button>
+        <button class="seg-b" data-v="date">حسب التاريخ</button>
+      </div>
       <input id="q" type="search" placeholder="ابحث بالعنوان أو الموضوع أو اسم الموقع…" aria-label="بحث">
-      <button class="chip on" data-f="all">الكل</button>
-      <button class="chip" data-f="quds">القدس</button>
-      <button class="chip" data-f="asra">الأسرى والقضاء</button>
-      <button class="chip" data-f="dakhel">الداخل الفلسطيني</button>
-      <button class="chip" data-f="other">قضايا وهموم</button>
     </div>
-    <div class="grid" id="articles"></div>
+    <div class="chips" id="chips"></div>
+    <div id="articles"></div>
     <p class="empty" id="empty">لا توجد نتائج مطابقة.</p>
     <div class="outlets">
       <strong style="align-self:center">أرشيف كتاباته:</strong>
@@ -370,42 +405,84 @@ footer a{color:var(--accent-2)}
 
 <script>
 const ARTICLES=[
- {t:"من كهانا الأول إلى كهانا الثاني والاختيارات بين السيء والأسوأ",d:"2026-11",o:"الحوار المتمدن",c:"dakhel",s:"مقارنة بين خطاب نتنياهو في الكنيست وإرث كهانا، وخيارات المواطنين العرب.",u:"https://www.ahewar.org/debat/show.art.asp?aid=943074"},
- {t:"من استعادة المبادرة إلى مسؤولية الفعل؛ الفاشية في إسرائيل لم تُهزم",d:"2026-11",o:"الحوار المتمدن",c:"dakhel",s:"قراءة في المشهد بعد الانتخابات الإسرائيلية.",u:"https://www.ahewar.org/debat/show.art.asp?aid=942196"},
- {t:"التصويت العربي واستعادة المبادرة: بين تأكيد الهوية وتحدي الإقصاء",d:"2026-10",o:"الحوار المتمدن",c:"dakhel",s:"الصوت العربي بين الهوية ومحاولات الإقصاء.",u:"https://www.ahewar.org/debat/show.art.asp?aid=941217"},
- {t:"لا تراهنوا على المارثة: الانتخابات الإسرائيلية ومسؤولية الصوت العربي",d:"2026-10",o:"الحوار المتمدن",c:"dakhel",s:"ضد القراءة القدرية للانتخابات، ودفاعاً عن المشاركة.",u:"https://www.ahewar.org/debat/show.art.asp?aid=939361"},
- {t:"«دير حجلة» والحقيقة الغائبة على دروب الآلام",d:"2026-10",o:"الحوار المتمدن",c:"quds",s:"يطالب البطريركية الأرثوذكسية بكشف وثائق تسجيل أراضي الدير ووضعها الحالي.",u:"https://www.ahewar.org/debat/show.art.asp?aid=938367"},
- {t:"مرحلة «التشطيب» انتهت والمعركة الحاسمة أمامنا",d:"2026-09",o:"الحوار المتمدن",c:"dakhel",s:"بعد محاولات شطب القوائم العربية من الانتخابات.",u:"https://www.ahewar.org/debat/show.art.asp?aid=937592"},
- {t:"محكمة، مسرحية من فصلين: الحقّ والحكّ",d:"2026-09",o:"الحوار المتمدن",c:"asra",s:"مشاهد من قاعة المحكمة بعين المحامي.",u:"https://www.ahewar.org/debat/show.art.asp?aid=937311"},
- {t:"حين حوّلنا المحكمة العليا الإسرائيلية لمرابط خيلنا",d:"2026-09",o:"الحوار المتمدن",c:"asra",s:"مراجعة نقدية للتعويل الفلسطيني على المحكمة العليا الإسرائيلية.",u:"https://www.ahewar.org/debat/show.art.asp?aid=936358"},
- {t:"الانتخابات الإسرائيلية، مصير بين المقاطعة والتشويه والتقصير",d:"2026-09",o:"الحوار المتمدن",c:"dakhel",s:"في جدل المقاطعة والمشاركة لدى المواطنين العرب.",u:"https://www.ahewar.org/debat/show.art.asp?aid=934436"},
- {t:"«من يزرع الشوك لا يحصد به عنباً»",d:"2012",o:"الحوار المتمدن",c:"quds",s:"عن اتفاق مُعلن بين الفاتيكان وإسرائيل وأثره على الكنيسة والقدس.",u:"https://www.ahewar.org/debat/show.art.asp?aid=311825"},
- {t:"محمود درويش: ما زلت واقفاً على الريح بيننا!",d:"",o:"القدس العربي",c:"other",s:"في ذكرى رحيل محمود درويش.",u:"https://www.alquds.co.uk/%D9%85%D8%AD%D9%85%D9%88%D8%AF-%D8%AF%D8%B1%D9%88%D9%8A%D8%B4%D8%8C-%D9%85%D8%A7-%D8%B2%D9%84%D8%AA-%D9%88%D8%A7%D9%82%D9%81%D8%A7-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B1%D9%8A%D8%AD-%D8%A8%D9%8A%D9%86/"},
- {t:"فلسطين على موعد مع الوجع في موسم الجوع الكبير",d:"",o:"أخبار العرب",c:"asra",s:"عن إضرابات الأسرى عن الطعام.",u:"https://arabnews.us/archives/3462"},
- {t:"سأصوّت للقائمة المشتركة، صوّتوا يا عرب الداخل ولا تقامروا",d:"2026-10-22",o:"الحوار المتمدن",c:"dakhel",s:"دعوة إلى المشاركة في الانتخابات ودعم القائمة المشتركة.",u:"https://www.ahewar.org/debat/show.art.asp?aid=940314"},
- {t:"حين يصبح الأسوأ هو الواقع، من سيجرؤ على الكلام",d:"2026-11-19",o:"يافطة",c:"other",s:"عن الصمت والخوف حين يتحوّل الأسوأ إلى واقع يومي.",u:"https://www.yafita.com/a/3041803/%D8%AD%D9%8A%D9%86-%D9%8A%D8%B5%D8%A8%D8%AD-%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A3-%D9%87%D9%88-%D8%A7%D9%84%D9%88%D8%A7%D9%82%D8%B9-%D9%85%D9%86-%D8%B3%D9%8A%D8%AC%D8%B1%D8%A4-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%83%D9%84%D8%A7%D9%85-%D8%AC%D9%88%D8%A7%D8%AF-%D8%A8%D9%88%D9%84%D8%B3"},
- {t:"عيون الأسرى في فلسطين فرّارة",d:"2026-07-30",o:"يافطة / نيسان",c:"asra",s:"شهادة طبيب أسير لمحاميه عن أوضاع الأسرى في السجون.",u:"https://www.yafita.com/a/3038543/%D8%B9%D9%8A%D9%88%D9%86-%D8%A7%D9%84%D8%A3%D8%B3%D8%B1%D9%89-%D9%81%D9%8A-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86-%D9%81%D8%B1%D9%91%D8%A7%D8%B1%D8%A9-%D8%AC%D9%88%D8%A7%D8%AF-%D8%A8%D9%88%D9%84%D8%B3"},
- {t:"محكمة عوفر: حين تحكي الضحية",d:"",o:"القدس العربي",c:"asra",s:"عائلات الأسرى لا ترى أبناءها إلا عبر شاشة، والكلام ممنوع.",u:"https://www.alquds.co.uk/%D9%85%D8%AD%D9%83%D9%85%D8%A9-%D8%B9%D9%88%D9%81%D8%B1-%D8%AD%D9%8A%D9%86-%D8%AA%D8%AD%D9%83%D9%8A-%D8%A7%D9%84%D8%B6%D8%AD%D9%8A%D8%A9/"},
- {t:"«اختلال»! ماذا يعني احتلال؟",d:"",o:"القدس العربي",c:"quds",s:"حاجز قلنديا «مسرح من مسارح العبث واللامعقول».",u:"https://www.alquds.co.uk/%ef%bb%bf%d8%a7%d8%ae%d8%aa%d9%84%d8%a7%d9%84-%d9%85%d8%a7%d8%b0%d8%a7-%d9%8a%d8%b9%d9%86%d9%8a-%d8%a7%d8%ad%d8%aa%d9%84%d8%a7%d9%84%d8%9f/"},
- {t:"الدش آيدول",d:"",o:"القدس العربي",c:"dakhel",s:"زيارة رئيس إسرائيلي لفعاليات ثقافية عربية وما أثارته من استغلال.",u:"https://www.alquds.co.uk/%ef%bb%bf%d8%a7%d9%84%d8%af%d8%b4-%d8%a2%d9%8a%d8%af%d9%88%d9%84/"},
- {t:"القدس بعد «عهد الفيصلية»",d:"",o:"أخبار العرب",c:"quds",s:"في ذكرى فيصل الحسيني، «فارس القدس المحبوب وحامي مظلتها الأمين».",u:"https://arabnews.us/archives/4663"},
- {t:"بين مسيرة العودة والحرائق في أحراش القدس وضواحيها",d:"",o:"أخبار العرب",c:"quds",s:"ذاكرة النكبة والأرض المحترقة حول القدس.",u:"https://arabnews.us/archives/13345"},
- {t:"محكمة تجميد العدل العليا",d:"",o:"أخبار العرب",c:"asra",s:"كيف فقدت المحكمة العليا الإسرائيلية ما تبقّى من استقلاليتها النسبية.",u:"https://arabnews.us/archives/3408"},
- {t:"هشام أبو هواش، انتصار صغير في زمن الهزائم الكبرى",d:"",o:"أخبار العرب",c:"asra",s:"بعد إضراب موكله الطويل وتراجع إسرائيل.",u:"https://arabnews.us/archives/3983"},
- {t:"همسات في ليل رام الله",d:"",o:"أخبار العرب",c:"other",s:"مقال رأي في الشأن الفلسطيني.",u:"https://arabnews.us/archives/6172"},
- {t:"من سيحمي الصليب والمسيحيين في الأراضي المقدسة…؟",d:"",o:"أخبار العرب",c:"quds",s:"عن الاعتداءات على الحجاج والكنائس في القدس.",u:"https://arabnews.us/archives/8278"},
- {t:"تسعة شهور مضت والغدُ بظهر الغيب",d:"",o:"أخبار العرب",c:"other",s:"مقال رأي في الشأن السياسي.",u:"https://arabnews.us/archives/10618"},
- {t:"اتركوا مانديلا من فضلكم",d:"2016-03-17",o:"يافطة",c:"other",s:"مقال رأي في الشأن السياسي.",u:"https://www.yafita.com/a/2189491/%D8%A7%D8%AA%D8%B1%D9%83%D9%88%D8%A7-%D9%85%D8%A7%D9%86%D8%AF%D9%8A%D9%84%D8%A7-%D9%85%D9%86-%D9%81%D8%B6%D9%84%D9%83%D9%85-%D8%AC%D9%88%D8%A7%D8%AF-%D8%A8%D9%88%D9%84%D8%B3/"}
+ {t:"من كهانا الأول إلى كهانا الثاني والاختيارات بين السيء والأسوأ",d:"2026-11",o:"الحوار المتمدن",tg:["yamin", "dakhel"],s:"مقارنة بين خطاب نتنياهو في الكنيست وإرث كهانا، وخيارات المواطنين العرب.",u:"https://www.ahewar.org/debat/show.art.asp?aid=943074"},
+ {t:"من استعادة المبادرة إلى مسؤولية الفعل؛ الفاشية في إسرائيل لم تُهزم",d:"2026-11",o:"الحوار المتمدن",tg:["yamin", "dakhel"],s:"قراءة في المشهد بعد الانتخابات الإسرائيلية.",u:"https://www.ahewar.org/debat/show.art.asp?aid=942196"},
+ {t:"التصويت العربي واستعادة المبادرة: بين تأكيد الهوية وتحدي الإقصاء",d:"2026-10",o:"الحوار المتمدن",tg:["dakhel"],s:"الصوت العربي بين الهوية ومحاولات الإقصاء.",u:"https://www.ahewar.org/debat/show.art.asp?aid=941217"},
+ {t:"لا تراهنوا على المارثة: الانتخابات الإسرائيلية ومسؤولية الصوت العربي",d:"2026-10",o:"الحوار المتمدن",tg:["dakhel"],s:"ضد القراءة القدرية للانتخابات، ودفاعاً عن المشاركة.",u:"https://www.ahewar.org/debat/show.art.asp?aid=939361"},
+ {t:"«دير حجلة» والحقيقة الغائبة على دروب الآلام",d:"2026-10",o:"الحوار المتمدن",tg:["kanisa", "quds"],s:"يطالب البطريركية الأرثوذكسية بكشف وثائق تسجيل أراضي الدير ووضعها الحالي.",u:"https://www.ahewar.org/debat/show.art.asp?aid=938367"},
+ {t:"مرحلة «التشطيب» انتهت والمعركة الحاسمة أمامنا",d:"2026-09",o:"الحوار المتمدن",tg:["dakhel", "qada"],s:"بعد محاولات شطب القوائم العربية من الانتخابات.",u:"https://www.ahewar.org/debat/show.art.asp?aid=937592"},
+ {t:"محكمة، مسرحية من فصلين: الحقّ والحكّ",d:"2026-09",o:"الحوار المتمدن",tg:["qada"],s:"مشاهد من قاعة المحكمة بعين المحامي.",u:"https://www.ahewar.org/debat/show.art.asp?aid=937311"},
+ {t:"حين حوّلنا المحكمة العليا الإسرائيلية لمرابط خيلنا",d:"2026-09",o:"الحوار المتمدن",tg:["qada", "dakhel"],s:"مراجعة نقدية للتعويل الفلسطيني على المحكمة العليا الإسرائيلية.",u:"https://www.ahewar.org/debat/show.art.asp?aid=936358"},
+ {t:"الانتخابات الإسرائيلية، مصير بين المقاطعة والتشويه والتقصير",d:"2026-09",o:"الحوار المتمدن",tg:["dakhel"],s:"في جدل المقاطعة والمشاركة لدى المواطنين العرب.",u:"https://www.ahewar.org/debat/show.art.asp?aid=934436"},
+ {t:"«من يزرع الشوك لا يحصد به عنباً»",d:"2012",o:"الحوار المتمدن",tg:["kanisa", "quds"],s:"عن اتفاق مُعلن بين الفاتيكان وإسرائيل وأثره على الكنيسة والقدس.",u:"https://www.ahewar.org/debat/show.art.asp?aid=311825"},
+ {t:"محمود درويش: ما زلت واقفاً على الريح بيننا!",d:"",o:"القدس العربي",tg:["thaqafa"],s:"في ذكرى رحيل محمود درويش.",u:"https://www.alquds.co.uk/%D9%85%D8%AD%D9%85%D9%88%D8%AF-%D8%AF%D8%B1%D9%88%D9%8A%D8%B4%D8%8C-%D9%85%D8%A7-%D8%B2%D9%84%D8%AA-%D9%88%D8%A7%D9%82%D9%81%D8%A7-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B1%D9%8A%D8%AD-%D8%A8%D9%8A%D9%86/"},
+ {t:"فلسطين على موعد مع الوجع في موسم الجوع الكبير",d:"",o:"أخبار العرب",tg:["asra"],s:"عن إضرابات الأسرى عن الطعام.",u:"https://arabnews.us/archives/3462"},
+ {t:"سأصوّت للقائمة المشتركة، صوّتوا يا عرب الداخل ولا تقامروا",d:"2026-10-22",o:"الحوار المتمدن",tg:["dakhel"],s:"دعوة إلى المشاركة في الانتخابات ودعم القائمة المشتركة.",u:"https://www.ahewar.org/debat/show.art.asp?aid=940314"},
+ {t:"حين يصبح الأسوأ هو الواقع، من سيجرؤ على الكلام",d:"2026-11-19",o:"يافطة",tg:["yamin", "ihtilal"],s:"عن الصمت والخوف حين يتحوّل الأسوأ إلى واقع يومي.",u:"https://www.yafita.com/a/3041803/%D8%AD%D9%8A%D9%86-%D9%8A%D8%B5%D8%A8%D8%AD-%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A3-%D9%87%D9%88-%D8%A7%D9%84%D9%88%D8%A7%D9%82%D8%B9-%D9%85%D9%86-%D8%B3%D9%8A%D8%AC%D8%B1%D8%A4-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%83%D9%84%D8%A7%D9%85-%D8%AC%D9%88%D8%A7%D8%AF-%D8%A8%D9%88%D9%84%D8%B3"},
+ {t:"عيون الأسرى في فلسطين فرّارة",d:"2026-07-30",o:"يافطة / نيسان",tg:["asra"],s:"شهادة طبيب أسير لمحاميه عن أوضاع الأسرى في السجون.",u:"https://www.yafita.com/a/3038543/%D8%B9%D9%8A%D9%88%D9%86-%D8%A7%D9%84%D8%A3%D8%B3%D8%B1%D9%89-%D9%81%D9%8A-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86-%D9%81%D8%B1%D9%91%D8%A7%D8%B1%D8%A9-%D8%AC%D9%88%D8%A7%D8%AF-%D8%A8%D9%88%D9%84%D8%B3"},
+ {t:"محكمة عوفر: حين تحكي الضحية",d:"",o:"القدس العربي",tg:["asra", "qada"],s:"عائلات الأسرى لا ترى أبناءها إلا عبر شاشة، والكلام ممنوع.",u:"https://www.alquds.co.uk/%D9%85%D8%AD%D9%83%D9%85%D8%A9-%D8%B9%D9%88%D9%81%D8%B1-%D8%AD%D9%8A%D9%86-%D8%AA%D8%AD%D9%83%D9%8A-%D8%A7%D9%84%D8%B6%D8%AD%D9%8A%D8%A9/"},
+ {t:"«اختلال»! ماذا يعني احتلال؟",d:"",o:"القدس العربي",tg:["quds", "ihtilal"],s:"حاجز قلنديا «مسرح من مسارح العبث واللامعقول».",u:"https://www.alquds.co.uk/%ef%bb%bf%d8%a7%d8%ae%d8%aa%d9%84%d8%a7%d9%84-%d9%85%d8%a7%d8%b0%d8%a7-%d9%8a%d8%b9%d9%86%d9%8a-%d8%a7%d8%ad%d8%aa%d9%84%d8%a7%d9%84%d8%9f/"},
+ {t:"الدش آيدول",d:"",o:"القدس العربي",tg:["dakhel", "thaqafa"],s:"زيارة رئيس إسرائيلي لفعاليات ثقافية عربية وما أثارته من استغلال.",u:"https://www.alquds.co.uk/%ef%bb%bf%d8%a7%d9%84%d8%af%d8%b4-%d8%a2%d9%8a%d8%af%d9%88%d9%84/"},
+ {t:"القدس بعد «عهد الفيصلية»",d:"",o:"أخبار العرب",tg:["quds", "thaqafa"],s:"في ذكرى فيصل الحسيني، «فارس القدس المحبوب وحامي مظلتها الأمين».",u:"https://arabnews.us/archives/4663"},
+ {t:"بين مسيرة العودة والحرائق في أحراش القدس وضواحيها",d:"",o:"أخبار العرب",tg:["quds", "thaqafa"],s:"ذاكرة النكبة والأرض المحترقة حول القدس.",u:"https://arabnews.us/archives/13345"},
+ {t:"محكمة تجميد العدل العليا",d:"",o:"أخبار العرب",tg:["qada"],s:"كيف فقدت المحكمة العليا الإسرائيلية ما تبقّى من استقلاليتها النسبية.",u:"https://arabnews.us/archives/3408"},
+ {t:"هشام أبو هواش، انتصار صغير في زمن الهزائم الكبرى",d:"2022-01",o:"أخبار العرب",tg:["asra", "qada"],s:"بعد إضراب موكله الطويل وتراجع إسرائيل.",u:"https://arabnews.us/archives/3983"},
+ {t:"همسات في ليل رام الله",d:"",o:"أخبار العرب",tg:["ihtilal"],s:"مقال رأي في الشأن الفلسطيني.",u:"https://arabnews.us/archives/6172"},
+ {t:"من سيحمي الصليب والمسيحيين في الأراضي المقدسة…؟",d:"",o:"أخبار العرب",tg:["kanisa", "quds"],s:"عن الاعتداءات على الحجاج والكنائس في القدس.",u:"https://arabnews.us/archives/8278"},
+ {t:"تسعة شهور مضت والغدُ بظهر الغيب",d:"",o:"أخبار العرب",tg:["ihtilal"],s:"مقال رأي في الشأن السياسي.",u:"https://arabnews.us/archives/10618"},
+ {t:"اتركوا مانديلا من فضلكم",d:"2016-03-17",o:"يافطة",tg:["ihtilal", "thaqafa"],s:"مقال رأي في الشأن السياسي.",u:"https://www.yafita.com/a/2189491/%D8%A7%D8%AA%D8%B1%D9%83%D9%88%D8%A7-%D9%85%D8%A7%D9%86%D8%AF%D9%8A%D9%84%D8%A7-%D9%85%D9%86-%D9%81%D8%B6%D9%84%D9%83%D9%85-%D8%AC%D9%88%D8%A7%D8%AF-%D8%A8%D9%88%D9%84%D8%B3/"}
 ];
-const fmt=d=>{if(!d)return"";if(/^\d{4}$/.test(d))return d;if(/^\d{4}-\d{2}$/.test(d))return new Date(d+'-01').toLocaleDateString('ar',{year:'numeric',month:'long'});const x=new Date(d);return x.toLocaleDateString('ar',{year:'numeric',month:'long',day:'numeric'})};
-let filt="all";
+const TOPICS={
+ asra:{n:"الأسرى والحرية",d:"أوضاع الأسرى، الإضراب عن الطعام، والاعتقال الإداري — من موقع المحامي الذي يزورهم."},
+ qada:{n:"القضاء الإسرائيلي والمحاكم",d:"المحاكم العسكرية والمحكمة العليا وحدود العدالة تحت الاحتلال."},
+ quds:{n:"القدس",d:"المدينة بين الحواجز والذاكرة والصراع على المكان."},
+ kanisa:{n:"المسيحيون والكنيسة",d:"الحضور المسيحي في الأرض المقدسة وأملاك الكنيسة."},
+ dakhel:{n:"الداخل الفلسطيني والانتخابات",d:"الفلسطينيون مواطنو إسرائيل: الصوت العربي، القوائم، والمشاركة السياسية."},
+ yamin:{n:"اليمين والفاشية في إسرائيل",d:"صعود الكهانية والفاشية وتحوّلات السلطة في إسرائيل."},
+ ihtilal:{n:"الاحتلال والشأن الفلسطيني",d:"الحياة تحت الاحتلال والسياسة الفلسطينية العامة."},
+ thaqafa:{n:"الثقافة والذاكرة",d:"درويش، مانديلا، النكبة، ورموز الذاكرة الجماعية."}
+};
+const fmt=d=>{if(!d)return"";if(/^\d{4}$/.test(d))return d;if(/^\d{4}-\d{2}$/.test(d))return new Date(d+'-01').toLocaleDateString('ar',{year:'numeric',month:'long'});return new Date(d).toLocaleDateString('ar',{year:'numeric',month:'long',day:'numeric'})};
+let filt="all",view="topic";
+const byDate=(a,b)=>(b.d||'0').localeCompare(a.d||'0');
+// co-occurrence between topics
+const CO={};Object.keys(TOPICS).forEach(k=>CO[k]={});
+ARTICLES.forEach(a=>a.tg.forEach(x=>a.tg.forEach(y=>{if(x!==y)CO[x][y]=(CO[x][y]||0)+1})));
+const count=k=>ARTICLES.filter(a=>a.tg.includes(k)).length;
+function card(a){
+  return `<article class="art"><div class="meta"><span>${a.o}</span><span>${fmt(a.d)}</span></div><h3><a href="${a.u}" target="_blank" rel="noopener">${a.t}</a></h3><p>${a.s}</p><div class="tg">${a.tg.map(t=>`<button class="tgb" data-t="${t}">${TOPICS[t].n}</button>`).join("")}</div><a class="go" href="${a.u}" target="_blank" rel="noopener">اقرأ المقال ←</a></article>`;
+}
+function chips(){
+  document.getElementById('chips').innerHTML=`<button class="chip ${filt==='all'?'on':''}" data-f="all">كل المواضيع <small>${ARTICLES.length}</small></button>`+
+   Object.keys(TOPICS).map(k=>`<button class="chip ${filt===k?'on':''}" data-f="${k}">${TOPICS[k].n} <small>${count(k)}</small></button>`).join("");
+}
 function render(){
+  chips();
   const q=document.getElementById('q').value.trim();
-  const list=ARTICLES.slice().sort((a,b)=>(b.d||'0').localeCompare(a.d||'0')).filter(a=>(filt==="all"||a.c===filt)&&(!q||a.t.includes(q)||a.s.includes(q)||a.o.includes(q)));
-  document.getElementById('articles').innerHTML=list.map(a=>`<article class="art"><div class="meta"><span>${a.o}</span><span>${fmt(a.d)}</span></div><h3><a href="${a.u}" target="_blank" rel="noopener">${a.t}</a></h3><p>${a.s}</p><a class="go" href="${a.u}" target="_blank" rel="noopener">اقرأ المقال ←</a></article>`).join("");
+  const match=a=>!q||a.t.includes(q)||a.s.includes(q)||a.o.includes(q)||a.tg.some(t=>TOPICS[t].n.includes(q));
+  const list=ARTICLES.filter(a=>(filt==="all"||a.tg.includes(filt))&&match(a)).sort(byDate);
+  let html="";
+  if(view==="topic"){
+    const keys=filt==="all"?Object.keys(TOPICS).sort((x,y)=>count(y)-count(x)):[filt];
+    keys.forEach(k=>{
+      const items=list.filter(a=>a.tg.includes(k)); if(!items.length)return;
+      const rel=Object.entries(CO[k]).sort((x,y)=>y[1]-x[1]).map(([t,n])=>`<button class="tgb" data-t="${t}">${TOPICS[t].n} (${n})</button>`).join("");
+      const ys=items.map(a=>a.d.slice(0,4)).filter(Boolean).sort();
+      html+=`<div class="group"><div class="ghead"><h3>${TOPICS[k].n} <small>${items.length} مقالات${ys.length?` · ${ys[0]===ys[ys.length-1]?ys[0]:ys[0]+'–'+ys[ys.length-1]}`:''}</small></h3><p>${TOPICS[k].d}</p>${rel?`<div class="rel"><span>يتقاطع مع:</span>${rel}</div>`:''}</div><div class="grid">${(filt==="all"&&!q?items.slice(0,3):items).map(card).join("")}</div>${filt==="all"&&!q&&items.length>3?`<button class="more" data-t="${k}">عرض كل مقالات «${TOPICS[k].n}» (${items.length}) ←</button>`:""}</div>`;
+    });
+  } else {
+    const groups={};list.forEach(a=>{const y=a.d?a.d.slice(0,4):"—";(groups[y]=groups[y]||[]).push(a)});
+    Object.keys(groups).sort((a,b)=>a==="—"?1:b==="—"?-1:b.localeCompare(a)).forEach(y=>{
+      html+=`<div class="group"><div class="ghead year"><h3>${y==="—"?"مقالات غير مؤرّخة":y} <small>${groups[y].length} مقالات</small></h3></div><div class="grid">${groups[y].map(card).join("")}</div></div>`;
+    });
+  }
+  document.getElementById('articles').innerHTML=html;
   document.getElementById('empty').style.display=list.length?"none":"block";
 }
-document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');filt=b.dataset.f;render()});
+document.getElementById('writings').addEventListener('click',e=>{
+  const c=e.target.closest('.chip,.tgb,.more'); if(c){filt=c.dataset.f||c.dataset.t;render();if(!c.classList.contains('chip'))document.getElementById('chips').scrollIntoView({behavior:'smooth',block:'center'});return}
+  const v=e.target.closest('.seg-b'); if(v){view=v.dataset.v;document.querySelectorAll('.seg-b').forEach(x=>x.classList.toggle('on',x===v));render()}
+});
 document.getElementById('q').oninput=render;
 render();
 document.querySelectorAll('.yt').forEach(el=>{
