@@ -5,7 +5,7 @@ party - a gold/blue energy stream flows from the can over a crowd of dancing
 silhouettes. Festive blue background with silver and gold streamers, sparkles
 and outline stars on a black stage floor.
 
-Copy (Cairo):  العيد أحلى مع / طاقات جديدة   -   اشحن طاقة   -   ميلاد مجيد
+Copy (Cairo):  إشحن طاقة  /  ميلاد مجيد
 
 Usage: python3 make_xmas_ar.py [scale]     (scale 1 -> 3600 x 1800 px)
 """
@@ -146,7 +146,7 @@ def streamers(img_rgb):
     for i in range(18):
         x0 = (i + rng.uniform(-0.3, 0.3)) / 17 * W
         length = rng.uniform(0.35, 0.92) * H
-        if x0 > 0.62 * W:                                  # keep the headline area clean
+        if x0 > 0.55 * W:                                  # keep the headline area clean
             length = rng.uniform(0.05, 0.1) * H
         A = rng.uniform(25, 95) * S
         lam = rng.uniform(170, 330) * S
@@ -189,98 +189,32 @@ streamers(canvas)
 
 
 # ============================ the can + Santa hat ==========================
-def bezier(p0, p1, p2, p3, n=40):
-    return [((1 - t) ** 3 * p0[0] + 3 * (1 - t) ** 2 * t * p1[0] + 3 * (1 - t) * t ** 2 * p2[0] + t ** 3 * p3[0],
-             (1 - t) ** 3 * p0[1] + 3 * (1 - t) ** 2 * t * p1[1] + 3 * (1 - t) * t ** 2 * p2[1] + t ** 3 * p3[1])
-            for t in np.linspace(0, 1, n)]
+CAN = Image.open(os.path.join(HERE, "tmax_can_full.png")).convert("RGBA")    # complete can (see complete_can.py)
+HAT = Image.open(os.path.join(HERE, "santa_hat.png")).convert("RGBA")         # supplied hat (see extract_hat.py)
+TILT = 12
 
 
-def fur(mask_draw_fn, size, w, seed):
-    """Fluffy white fur inside a shape: many soft circles, shaded."""
-    r_ = random.Random(seed)
-    shape = Image.new("L", size, 0)
-    mask_draw_fn(ImageDraw.Draw(shape))
-    a = np.array(shape) > 0
-    ys, xs = np.nonzero(a)
-    fl = Image.new("L", size, 0)
-    df = ImageDraw.Draw(fl)
-    for _ in range(int(len(xs) / (w * 0.01) ** 2 * 0.9)):
-        j = r_.randrange(len(xs))
-        cx, cy = xs[j], ys[j]
-        rr = r_.uniform(0.018, 0.042) * w
-        df.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=255)
-    fl = fl.filter(ImageFilter.GaussianBlur(w * 0.0025))
-    shp = shape.filter(ImageFilter.GaussianBlur(w * 0.05))
-    alpha = np.maximum(np.array(fl), np.array(shape.filter(ImageFilter.MinFilter(5)))).astype(float)
-    vol = np.array(shp, float) / 255
-    yv = np.linspace(0, 1, size[1])[:, None]
-    tex = np.array(Image.effect_noise(size, 40).filter(ImageFilter.GaussianBlur(w * 0.004)), float) / 255
-    col = 255 * (0.62 + 0.38 * vol)[..., None] * (0.9 + 0.1 * tex)[..., None]
-    col = col * np.array([1.0, 1.0, 1.03])
-    return Image.fromarray(np.dstack([np.clip(col, 0, 255), alpha]).astype(np.uint8), "RGBA")
+def can_with_hat(length):
+    can = CAN.resize((int(CAN.size[0] * length / CAN.size[1]), length), Image.LANCZOS)
+    cw = can.size[0]
+    lid_top = int(np.nonzero(np.array(can.getchannel("A"))[:, cw // 2] > 128)[0].min())
+    hw = int(cw * 1.62)                                   # brim ~1.2x the can width
+    hat = HAT.resize((hw, int(HAT.size[1] * hw / HAT.size[0])), Image.LANCZOS)
+    bx, by = int(hw * 0.375), int(hat.size[1] * 0.70)     # brim centre-bottom inside the hat
+    ax, ay = cw // 2, lid_top + int(cw * 0.16)            # where it sits on the can
+    pad_l, pad_t = max(0, bx - ax), max(0, by - ay)
+    comp = Image.new("RGBA", (pad_l + max(cw, hw - bx + ax) + s(20), pad_t + can.size[1] + s(20)), (0, 0, 0, 0))
+    comp.alpha_composite(can, (pad_l, pad_t))
+    comp.alpha_composite(hat, (pad_l + ax - bx, pad_t + ay - by))
+    comp = comp.rotate(-TILT, resample=Image.BICUBIC, expand=True)
+    return comp.crop(comp.getbbox())
 
 
-def santa_hat(w):
-    """Santa hat (RGBA) sized for a can of width w; returns (img, brim_y_in_img)."""
-    Wd, Hd = int(w * 1.55), int(w * 1.35)
-    ox, oy = int(w * 0.12), int(w * 1.05)              # can-left / brim-top origin inside img
-    P = lambda x, y: (ox + x * w, oy + y * w)
-    outline = (bezier(P(0.02, 0.02), P(0.08, -0.55), P(0.32, -0.98), P(0.68, -0.93))
-               + bezier(P(0.68, -0.93), P(0.95, -0.9), P(1.14, -0.7), P(1.2, -0.38))
-               + bezier(P(1.2, -0.38), P(1.08, -0.62), P(0.9, -0.62), P(0.92, -0.42))
-               + [P(0.98, 0.02)])
-    red_m = Image.new("L", (Wd, Hd), 0)
-    ImageDraw.Draw(red_m).polygon(outline, fill=255)
-    vol = np.array(red_m.filter(ImageFilter.GaussianBlur(w * 0.09)), float) / 255
-    xg = np.linspace(0, 1, Wd)[None, :]
-    light = np.clip(1.15 - 0.75 * xg, 0.35, 1.2)
-    # crease where the tip folds over
-    crease = Image.new("L", (Wd, Hd), 0)
-    ImageDraw.Draw(crease).line(bezier(P(0.62, -0.88), P(0.85, -0.78), P(0.95, -0.6), P(0.93, -0.42), 30),
-                                fill=255, width=int(w * 0.05))
-    crease = np.array(crease.filter(ImageFilter.GaussianBlur(w * 0.04)), float) / 255
-    shade = np.clip((0.35 + 0.75 * vol) * light - 0.45 * crease, 0.15, 1.3)
-    tex = np.array(Image.effect_noise((Wd, Hd), 25).filter(ImageFilter.GaussianBlur(1)), float) / 255
-    red = np.array([205, 22, 34.]) * shade[..., None] * (0.94 + 0.06 * tex[..., None])
-    red += (np.exp(-((xg - 0.25) / 0.08) ** 2) * vol * 55)[..., None]     # soft velvet sheen
-    hat = Image.fromarray(np.dstack([np.clip(red, 0, 255), np.array(red_m)]).astype(np.uint8), "RGBA")
-    # fur brim (slightly arched) and pom-pom
-    brim = fur(lambda dd: dd.rounded_rectangle([ox - w * 0.08, oy - w * 0.12, ox + w * 1.08, oy + w * 0.16],
-                                               radius=w * 0.13, fill=255), (Wd, Hd), w, 3)
-    pom_c = P(1.2, -0.36)
-    pom = fur(lambda dd: dd.ellipse([pom_c[0] - w * 0.17, pom_c[1] - w * 0.17,
-                                     pom_c[0] + w * 0.17, pom_c[1] + w * 0.17], fill=255), (Wd, Hd), w, 5)
-    sh = Image.new("RGBA", (Wd, Hd), (0, 0, 0, 0))
-    sh.putalpha(brim.getchannel("A").filter(ImageFilter.GaussianBlur(w * 0.03)).point(lambda v: int(v * 0.5)))
-    hat.alpha_composite(sh, (0, int(w * 0.03)))
-    hat.alpha_composite(brim)
-    hat.alpha_composite(pom)
-    return hat, ox, oy
-
-
-can = Image.open(os.path.join(HERE, "tmax_can_cutout.png")).convert("RGBA")
-CAN_LEN = s(1330)                      # much bigger hero can
-can = can.resize((int(can.size[0] * CAN_LEN / can.size[1]), CAN_LEN), Image.LANCZOS)
-CW = can.size[0]
-ca = np.array(can.getchannel("A")) > 128
-lid_top = int(np.nonzero(ca[:, CW // 2])[0].min())
-TILT = 14
-# hat worn pushed BACK: mirror it so the tip falls behind the can (left, away from
-# the lean), then tip it further back around the brim centre
-hat, hox, hoy = santa_hat(CW)
-hat = hat.transpose(Image.FLIP_LEFT_RIGHT)
-hox = hat.size[0] - hox - CW                         # can-left x inside the mirrored hat
-BACK = 18
-pivot = (hox + CW / 2, hoy)
-hat = hat.rotate(BACK, resample=Image.BICUBIC, center=pivot)
-pad_l, pad_top = max(0, hox) + s(40), hoy + s(40)
-comp = Image.new("RGBA", (pad_l + max(CW, hat.size[0] - hox) + s(40), can.size[1] + pad_top), (0, 0, 0, 0))
-comp.alpha_composite(can, (pad_l, pad_top))
-comp.alpha_composite(hat, (pad_l - hox, pad_top + lid_top + int(CW * 0.10) - hoy))
-comp = comp.rotate(-TILT, resample=Image.BICUBIC, expand=True)
-comp = comp.crop(comp.getbbox())
-can_x = s(110)
-can_y = max(s(25), FLOOR + s(150) - comp.size[1])
+AVAIL = FLOOR - s(70) - s(35)            # whole can visible, floating above the stage
+comp = can_with_hat(s(1200))
+comp = can_with_hat(int(s(1200) * AVAIL / comp.size[1]))
+can_x = s(120)
+can_y = FLOOR - s(70) - comp.size[1]
 print("can comp", comp.size, can_y)
 
 # halo + energy stream behind the can
@@ -350,6 +284,9 @@ floor = (yy >= FLOOR)[..., None]
 cv[..., :3] = np.where(floor, np.array([3, 5, 12.]), cv[..., :3])
 glowline = np.exp(-((yy - FLOOR) / (6 * S)) ** 2) * np.clip(1 - np.abs(xx - 0.55 * W) / (0.6 * W), 0, 1)
 cv[..., :3] += glowline[..., None] * np.array([40, 120, 255.]) * 0.9
+pool = np.exp(-(((xx - (can_x + comp.size[0] * 0.42)) / (comp.size[0] * 0.55)) ** 2
+               + ((yy - FLOOR - s(30)) / s(40)) ** 2))
+cv[..., :3] += pool[..., None] * np.array([40, 110, 230.]) * 0.8
 canvas = Image.fromarray(np.clip(cv, 0, 255).astype(np.uint8), "RGBA")
 
 # ============================ copy =========================================
@@ -366,31 +303,26 @@ def place(mask, bbox, gold=False, color=(248, 250, 255), shadow=0.55):
         canvas.paste(color, (0, 0), mask)
 
 
-# headline: ميلاد مجيد, big gold (replaces the logo, top right)
-m0, b0 = ar_mask("ميلاد مجيد", 215, 1000, RIGHT, s(40))
-place(m0, b0, gold=True)
-m1, b1 = ar_mask("العيد أحلى مع", 125, 800, RIGHT, b0[3] + s(35))
-place(m1, b1)
-m2, b2 = ar_mask("طاقات جديدة", 150, 900, RIGHT, b1[3] + s(25))
-place(m2, b2, gold=True)
-
-# CTA: battery charging + اشحن طاقة
-m3, b3 = ar_mask("اشحن طاقة", 110, 800, RIGHT, b2[3] + s(35))
+# copy, top to bottom: إشحن طاقة (white) / ميلاد مجيد (big gold)
+m3, b3 = ar_mask("إشحن طاقة", 190, 900, RIGHT, s(70))
 place(m3, b3, color=(255, 255, 255))
-bw, bh = s(170), s(82)
-bx1 = b3[0] - s(45)
+m0, b0 = ar_mask("ميلاد مجيد", 255, 1000, RIGHT, b3[3] + s(45))
+place(m0, b0, gold=True)
+# battery charging icon beside إشحن طاقة
+bw, bh = s(230), s(110)
+bx1 = b3[0] - s(55)
 bx0 = bx1 - bw
 by0 = (b3[1] + b3[3]) // 2 - bh // 2
 bat = Image.new("L", (W, H), 0)
 dbt = ImageDraw.Draw(bat)
-dbt.rounded_rectangle([bx0, by0, bx1, by0 + bh], radius=s(16), outline=255, width=s(8))
-dbt.rounded_rectangle([bx0 - s(16), by0 + bh * 0.3, bx0, by0 + bh * 0.7], radius=s(5), fill=255)
+dbt.rounded_rectangle([bx0, by0, bx1, by0 + bh], radius=s(18), outline=255, width=s(10))
+dbt.rounded_rectangle([bx0 - s(18), by0 + bh * 0.3, bx0, by0 + bh * 0.7], radius=s(6), fill=255)
 place(bat, (0, by0, 0, by0 + bh), gold=True, shadow=0.4)
 segs = Image.new("L", (W, H), 0)
 dsg = ImageDraw.Draw(segs)
 for i in range(4):          # charging from right to left (RTL)
-    sx1 = bx1 - s(16) - i * (bw - s(32)) / 4
-    dsg.rounded_rectangle([sx1 - (bw - s(32)) / 4 + s(6), by0 + s(16), sx1, by0 + bh - s(16)], radius=s(5), fill=255)
+    sx1 = bx1 - s(19) - i * (bw - s(38)) / 4
+    dsg.rounded_rectangle([sx1 - (bw - s(38)) / 4 + s(7), by0 + s(19), sx1, by0 + bh - s(19)], radius=s(6), fill=255)
 cv = np.array(canvas, float)
 cv[..., :3] = add(cv[..., :3], blur(segs, 10), BLUE_LT, 0.8)
 cv[..., :3] = over(cv[..., :3], segs, np.array([110, 200, 255.]), 1.0)
